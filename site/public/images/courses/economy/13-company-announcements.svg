@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc">
+<title id="title">上市公司公开年报与分红公告对照</title>
+<desc id="desc">对比贵州茅台、长江电力的分红回报承诺与2024年光伏龙头隆基绿能、通威股份的亏损年报。</desc>
+<rect width="1200" height="560" rx="24" fill="#102f34"/>
+<g font-family="system-ui, sans-serif">
+  <text x="56" y="68" fill="#f2f7f4" font-size="34" font-weight="700">公开公告对照：现金牛公司 vs 价格战赛道</text>
+  <text x="56" y="106" fill="#b8d2ce" font-size="21">一边把分红写进白纸黑字的规划，一边在行业装机创新高时巨额亏损</text>
+
+  <!-- Left panel: Dividend announcements -->
+  <rect x="56" y="138" width="524" height="366" rx="20" fill="#f2e3c8"/>
+  <rect x="82" y="164" width="168" height="36" rx="18" fill="#173d3e"/>
+  <text x="104" y="189" fill="#f2f7f4" font-size="18" font-weight="700">持续分红型公司</text>
+
+  <text x="82" y="242" fill="#173d3e" font-size="25" font-weight="700">贵州茅台（600519）</text>
+  <text x="82" y="276" fill="#426b66" font-size="19">• 2001年上市募资约20亿，此后未再股权融资</text>
+  <text x="82" y="308" fill="#426b66" font-size="19">• 累计现金分红突破 4000 亿元</text>
+  <text x="82" y="340" fill="#426b66" font-size="19">• 2024—2026分红规划：分红率不低于净利润75%</text>
+
+  <line x1="82" y1="364" x2="554" y2="364" stroke="#c9b899" stroke-width="2"/>
+
+  <text x="82" y="404" fill="#173d3e" font-size="25" font-weight="700">长江电力（600900）</text>
+  <text x="82" y="438" fill="#426b66" font-size="19">• 2025年8月14日发布《2026—2030年分红回报规划》</text>
+  <text x="82" y="470" fill="#426b66" font-size="19">• 明确承诺：未来五年每年分红不低于净利润 70%</text>
+
+  <!-- Right panel: Solar 2024 annual reports -->
+  <rect x="620" y="138" width="524" height="366" rx="20" fill="#1d494f" stroke="#477f76" stroke-width="2"/>
+  <rect x="646" y="164" width="212" height="36" rx="18" fill="#c98c51"/>
+  <text x="668" y="189" fill="#173d3e" font-size="18" font-weight="700">高增长但打价格战</text>
+
+  <text x="646" y="242" fill="#f2f7f4" font-size="25" font-weight="700">2024年光伏行业背景</text>
+  <text x="646" y="276" fill="#d7e7e4" font-size="19">• 全球光伏装机量创历史新高，同比大涨近 28%</text>
+  <text x="646" y="308" fill="#d7e7e4" font-size="19">• 全产业链疯狂扩产、价格跌破现金成本线</text>
+
+  <line x1="646" y1="336" x2="1118" y2="336" stroke="#3c6e72" stroke-width="2"/>
+
+  <text x="646" y="378" fill="#efb96f" font-size="24" font-weight="700">2024年年度报告（归母净利润）</text>
+  <text x="646" y="418" fill="#f2f7f4" font-size="21">• 隆基绿能（601012）：亏损约 86.18 亿元</text>
+  <text x="646" y="454" fill="#f2f7f4" font-size="21">• 通威股份（600438）：亏损约 70.39 亿元</text>
+  <text x="646" y="486" fill="#b8d2ce" font-size="17">资料整理自上交所上市公司公开年报与分红规划公告</text>
+</g>
+</svg>

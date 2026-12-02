@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<title id="title">为什么行业在增长，大部分股民却在赔钱？</title>
+<desc id="desc">拆开行业增长、公司利润、股东回报与市场制度之间的关系。</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop stop-color="#102f34"/>
+    <stop offset="1" stop-color="#285f63"/>
+  </linearGradient>
+</defs>
+<rect width="1200" height="675" fill="url(#bg)"/>
+<g font-family="system-ui, sans-serif">
+  <text x="72" y="105" fill="#f2f7f4" font-size="45" font-weight="700">为什么少数人在股市稳稳赚钱？</text>
+  <text x="75" y="155" fill="#b8d2ce" font-size="25">拆开行业增长、企业赚钱与市场制度的三道坎</text>
+  <text x="1040" y="110" fill="#f2f7f4" font-family="Georgia, serif" font-size="74">13</text>
+
+  <rect x="70" y="238" width="300" height="200" rx="24" fill="#f2e3c8"/>
+  <text x="105" y="305" fill="#173d3e" font-size="33" font-weight="700">行业增长</text>
+  <text x="105" y="355" fill="#426b66" font-size="23">赛道热 ≠ 有定价权</text>
+  <text x="105" y="392" fill="#426b66" font-size="21">价格战会把利润烧光</text>
+
+  <rect x="450" y="238" width="300" height="200" rx="24" fill="#477f76"/>
+  <text x="485" y="305" fill="#f2f7f4" font-size="33" font-weight="700">公司利润</text>
+  <text x="485" y="355" fill="#e1f1eb" font-size="23">赚到钱 ≠ 分给股东</text>
+  <text x="485" y="392" fill="#e1f1eb" font-size="21">还要看买得贵不贵</text>
+
+  <rect x="830" y="238" width="300" height="200" rx="24" fill="#c98c51"/>
+  <text x="865" y="305" fill="#173d3e" font-size="33" font-weight="700">市场制度</text>
+  <text x="865" y="355" fill="#173d3e" font-size="23">融资优先 → 回报优先</text>
+  <text x="865" y="392" fill="#173d3e" font-size="21">分红、退市与违规代价</text>
+
+  <g stroke="#efb96f" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M389 338h42m-13-13 13 13-13 13M769 338h42m-13-13 13 13-13 13"/>
+  </g>
+  <text x="75" y="548" fill="#b8d2ce" font-size="25">买股票不是买赛道口号，而是买一家公司未来利润的索取权。</text>
+</g>
+</svg>

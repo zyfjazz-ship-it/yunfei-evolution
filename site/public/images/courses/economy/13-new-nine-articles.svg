@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" role="img" aria-labelledby="title desc">
+<title id="title">2024年“新国九条”核心制度转向</title>
+<desc id="desc">整理2024年4月12日国务院印发国发〔2024〕10号文件推动A股从融资优先转向回报优先的四项核心机制。</desc>
+<rect width="1200" height="540" rx="24" fill="#102f34"/>
+<g font-family="system-ui, sans-serif">
+  <text x="56" y="68" fill="#f2f7f4" font-size="34" font-weight="700">2024年“新国九条”：规则开始向股东倾斜</text>
+  <text x="56" y="106" fill="#b8d2ce" font-size="20">《国务院关于加强监管防范风险推动资本市场高质量发展的若干意见》（国发〔2024〕10号 · 2024年4月12日）</text>
+
+  <!-- 4 cards in 2x2 grid -->
+  <rect x="56" y="142" width="528" height="156" rx="18" fill="#477f76"/>
+  <text x="84" y="190" fill="#efb96f" font-size="24" font-weight="700">1. 严把上市入口</text>
+  <text x="84" y="230" fill="#f2f7f4" font-size="20">提高主板与创业板上市标准，扩大现场检查，</text>
+  <text x="84" y="262" fill="#e1f1eb" font-size="20">从源头挡住“只为圈钱上市”的问题公司。</text>
+
+  <rect x="616" y="142" width="528" height="156" rx="18" fill="#f2e3c8"/>
+  <text x="644" y="190" fill="#173d3e" font-size="24" font-weight="700">2. 强化分红与回购</text>
+  <text x="644" y="230" fill="#173d3e" font-size="20">推动一年多次分红、预分红与回购注销，</text>
+  <text x="644" y="262" fill="#426b66" font-size="20">同时严厉打击大股东各类违规减持套现。</text>
+
+  <rect x="56" y="324" width="528" height="156" rx="18" fill="#c98c51"/>
+  <text x="84" y="372" fill="#173d3e" font-size="24" font-weight="700">3. 加大退市力度</text>
+  <text x="84" y="412" fill="#173d3e" font-size="20">严格强制退市标准、畅通多元退市渠道，</text>
+  <text x="84" y="444" fill="#173d3e" font-size="20">精准打击违规“保壳”，让烂公司退出市场。</text>
+
+  <rect x="616" y="324" width="528" height="156" rx="18" fill="#1d494f" stroke="#9dcfc6" stroke-width="2"/>
+  <text x="644" y="372" fill="#9dcfc6" font-size="24" font-weight="700">4. 监管“长牙带刺”</text>
+  <text x="644" y="412" fill="#f2f7f4" font-size="20">构建防假打假综合惩防体系，健全投资者</text>
+  <text x="644" y="444" fill="#d7e7e4" font-size="20">赔偿救济机制，并大力推动中长期资金入市。</text>
+
+  <text x="56" y="514" fill="#b8d2ce" font-size="17">注：政策文件已给出明确方向，落地效果仍需通过历年分红、退市与造假惩处数据持续观察。</text>
+</g>
+</svg>
