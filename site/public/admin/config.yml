@@ -1,0 +1,161 @@
+backend:
+  name: github
+  repo: zyfjazz-ship-it/yunfei-evolution
+  branch: main
+  auth_methods: [token]
+
+media_folder: site/public/images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: blog_zh
+    label: Blog 文章
+    folder: site/src/content/blog/zh
+    create: true
+    nested:
+      depth: 3
+      subfolders: false
+    meta:
+      path: {}
+    fields:
+      - { name: title, label: 标题 }
+      - { name: description, label: 摘要, widget: text }
+      - { name: date, label: 日期, widget: datetime, format: YYYY-MM-DD, time_format: false }
+      - { name: tags, label: 标签, widget: list, required: false }
+      - { name: lang, label: 语言, widget: hidden, default: zh }
+      - { name: draft, label: 草稿, widget: boolean, default: true }
+      - { name: featured, label: 首页推荐, widget: boolean, default: false }
+      - { name: series, label: 系列名称, required: false }
+      - { name: series_order, label: 系列序号, widget: number, value_type: int, min: 1, required: false }
+      - { name: translationKey, label: 翻译关联键, hint: 需填写唯一英文标识，已有文章请保持原值 }
+      - { name: body, label: 正文, widget: richtext }
+
+  - name: blog_en
+    label: Blog English
+    folder: site/src/content/blog/en
+    create: true
+    fields:
+      - { name: title, label: Title }
+      - { name: description, label: Description, widget: text }
+      - { name: date, label: Date, widget: datetime, format: YYYY-MM-DD, time_format: false }
+      - { name: tags, label: Tags, widget: list, required: false }
+      - { name: lang, label: Language, widget: hidden, default: en }
+      - { name: draft, label: Draft, widget: boolean, default: true }
+      - { name: featured, label: Featured, widget: boolean, default: false }
+      - { name: series, label: Series, required: false }
+      - { name: series_order, label: Series order, widget: number, value_type: int, min: 1, required: false }
+      - { name: translationKey, label: Translation key }
+      - { name: body, label: Body, widget: richtext }
+
+  - name: course_history
+    label: 公开课 · 文明与历史
+    folder: site/src/content/courses/zh/history
+    create: true
+    fields:
+      - &c_title { name: title, label: 标题 }
+      - &c_description { name: description, label: 摘要, widget: text }
+      - &c_lang { name: lang, label: 语言, widget: hidden, default: zh }
+      - { name: track, label: 课程板块, widget: hidden, default: history }
+      - &c_lesson { name: lesson, label: 课号, widget: number, value_type: int, min: 1 }
+      - &c_published { name: publishedAt, label: 实际发布时间, hint: 可留空；填写时用带时区的 ISO 时间，如 2026-12-02T20:00:00+08:00, required: false }
+      - &c_tags { name: tags, label: 标签, widget: list, required: false }
+      - &c_image { name: image, label: 封面图片, widget: image }
+      - &c_image_alt { name: imageAlt, label: 封面替代文字 }
+      - &c_image_caption { name: imageCaption, label: 封面说明, widget: text }
+      - &c_image_credit { name: imageCreditUrl, label: 图片来源网址, required: false }
+      - &c_source { name: sourceNote, label: 整理说明, default: 根据过往公开课聊天记录整理 }
+      - &c_quiz
+        name: quiz
+        label: 课后测验
+        widget: object
+        required: false
+        fields:
+          - name: questions
+            label: 选择题
+            widget: list
+            min: 1
+            fields:
+              - { name: prompt, label: 问题 }
+              - { name: options, label: 选项, widget: list, min: 2 }
+              - { name: answer, label: 正确选项序号（从 0 开始）, widget: number, value_type: int, min: 0 }
+              - { name: explanation, label: 解析, widget: text }
+          - { name: reflectionPrompt, label: 思考题, widget: text }
+          - { name: submitLabel, label: 提交按钮文字, required: false }
+      - &c_body { name: body, label: 正文, widget: richtext }
+
+  - name: course_economy
+    label: 公开课 · 价值迁移与经济
+    folder: site/src/content/courses/zh/economy
+    create: true
+    fields:
+      - *c_title
+      - *c_description
+      - *c_lang
+      - { name: track, label: 课程板块, widget: hidden, default: economy }
+      - *c_lesson
+      - *c_published
+      - *c_tags
+      - *c_image
+      - *c_image_alt
+      - *c_image_caption
+      - *c_image_credit
+      - *c_source
+      - *c_quiz
+      - *c_body
+
+  - name: course_math
+    label: 公开课 · 生活数学
+    folder: site/src/content/courses/zh/math
+    create: true
+    fields:
+      - *c_title
+      - *c_description
+      - *c_lang
+      - { name: track, label: 课程板块, widget: hidden, default: math }
+      - *c_lesson
+      - *c_published
+      - *c_tags
+      - *c_image
+      - *c_image_alt
+      - *c_image_caption
+      - *c_image_credit
+      - *c_source
+      - *c_quiz
+      - *c_body
+
+  - name: works_zh
+    label: 作品
+    folder: site/src/content/works/zh
+    create: true
+    fields:
+      - { name: title, label: 标题 }
+      - { name: description, label: 摘要, widget: text }
+      - { name: createdAt, label: 创作日期, widget: datetime, format: YYYY-MM-DD, time_format: false }
+      - { name: cover, label: 封面, widget: image, required: false }
+      - { name: coverAlt, label: 封面替代文字, required: false }
+      - { name: lang, label: 语言, widget: hidden, default: zh }
+      - { name: draft, label: 草稿, widget: boolean, default: true }
+      - { name: translationKey, label: 翻译关联键 }
+      - { name: relatedPosts, label: 相关文章标识, widget: list, required: false }
+      - { name: category, label: 类型, widget: select, options: [book, technology, video, creative], required: false }
+      - { name: bookKey, label: 关联书稿标识, required: false }
+      - { name: body, label: 正文, widget: richtext }
+
+  - name: book_living_civilization
+    label: 书稿 · 生命型文明
+    folder: site/src/content/books/zh/living-civilization
+    create: true
+    fields:
+      - { name: title, label: 章节标题 }
+      - { name: description, label: 摘要, widget: text }
+      - { name: bookTitle, label: 书名, default: 生命型文明 }
+      - { name: bookKey, label: 书稿标识, default: living-civilization }
+      - { name: lang, label: 语言, widget: hidden, default: zh }
+      - { name: volume, label: 卷号, widget: number, value_type: int, min: 0 }
+      - { name: volumeTitle, label: 卷名 }
+      - { name: chapter, label: 章号, widget: number, value_type: int, min: 0 }
+      - { name: order, label: 排序, widget: number, value_type: int, min: 0 }
+      - { name: slug, label: 页面标识, hint: 已有章节请保持原值 }
+      - { name: draft, label: 草稿, widget: boolean, default: true }
+      - { name: sourceVersion, label: 来源版本, default: 初稿版 }
+      - { name: body, label: 正文, widget: richtext }
