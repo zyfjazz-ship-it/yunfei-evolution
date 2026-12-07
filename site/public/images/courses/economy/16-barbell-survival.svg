@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="title desc">
+<title id="title">AI 换挡期普通人的哑铃型位置示意图</title>
+<desc id="desc">展示中间标准化信息搬运岗位被挤压塌陷，普通人应向左侧用 AI 扛结果和右侧真实世界连接与手艺两端靠拢。</desc>
+<rect width="960" height="420" rx="20" fill="#f7f4ee"/>
+<g font-family="system-ui, -apple-system, sans-serif">
+  <!-- Collapsing middle bar -->
+  <path d="M300 205 Q480 265 660 205" fill="none" stroke="#b84a39" stroke-width="8" stroke-dasharray="10 8" stroke-linecap="round"/>
+  <text x="480" y="182" text-anchor="middle" fill="#b84a39" font-size="22" font-weight="700">中间塌陷区</text>
+  <text x="480" y="286" text-anchor="middle" fill="#8c5a52" font-size="19">纯标准化搬运岗位</text>
+
+  <!-- Left heavy bell -->
+  <circle cx="205" cy="205" r="115" fill="#1b494e"/>
+  <text x="205" y="196" text-anchor="middle" fill="#f7f4ee" font-size="26" font-weight="700">用 AI 扛结果</text>
+  <text x="205" y="232" text-anchor="middle" fill="#b8d2ce" font-size="18">统筹 · 决策 · 解决问题</text>
+
+  <!-- Right heavy bell -->
+  <circle cx="755" cy="205" r="115" fill="#c98c51"/>
+  <text x="755" y="196" text-anchor="middle" fill="#173d3e" font-size="26" font-weight="700">真实世界连接</text>
+  <text x="755" y="232" text-anchor="middle" fill="#3a3324" font-size="18">信任 · 照护 · 线下手艺</text>
+
+  <!-- Outward arrows showing direction to move -->
+  <g stroke="#285f63" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M415 215 H345 m12-10 -12 10 12 10"/>
+    <path d="M545 215 H615 m-12-10 12 10 -12 10"/>
+  </g>
+</g>
+</svg>

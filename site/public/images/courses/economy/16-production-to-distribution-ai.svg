@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<title id="title">从“拼命生产”到“学会分配”：旧引擎撞墙与 AI 时代的分配重构</title>
+<desc id="desc">拆解后发大国从拼生产转向重分配的难点、AI 冲击工作换工资循环后的全球制度大冒险，以及普通人在换挡阵痛期的自保原则。</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop stop-color="#102f34"/>
+    <stop offset="1" stop-color="#285f63"/>
+  </linearGradient>
+</defs>
+<rect width="1200" height="675" fill="url(#bg)"/>
+<g font-family="system-ui, sans-serif">
+  <text x="72" y="102" fill="#f2f7f4" font-size="42" font-weight="700">从“拼命生产”到“学会分配”</text>
+  <text x="75" y="152" fill="#b8d2ce" font-size="25">旧引擎撞墙、AI 时代的分配重构，与普通人的换轨原则</text>
+  <text x="1040" y="110" fill="#f2f7f4" font-family="Georgia, serif" font-size="74">16</text>
+
+  <rect x="70" y="238" width="300" height="200" rx="24" fill="#f2e3c8"/>
+  <text x="105" y="305" fill="#173d3e" font-size="33" font-weight="700">旧引擎撞墙</text>
+  <text x="105" y="355" fill="#426b66" font-size="23">冲锋队难变分红社</text>
+  <text x="105" y="392" fill="#426b66" font-size="21">只拼生产会掉进内卷</text>
+
+  <rect x="450" y="238" width="300" height="200" rx="24" fill="#477f76"/>
+  <text x="485" y="305" fill="#f2f7f4" font-size="33" font-weight="700">AI 掀翻旧票</text>
+  <text x="485" y="355" fill="#e1f1eb" font-size="23">“工作换工资”被冲击</text>
+  <text x="485" y="392" fill="#e1f1eb" font-size="21">各国步入分配大冒险</text>
+
+  <rect x="830" y="238" width="300" height="200" rx="24" fill="#c98c51"/>
+  <text x="865" y="305" fill="#173d3e" font-size="33" font-weight="700">新系统与自保</text>
+  <text x="865" y="355" fill="#173d3e" font-size="23">公共服务、税制与股权</text>
+  <text x="865" y="392" fill="#173d3e" font-size="21">普通人守现金流向两端挪</text>
+
+  <g stroke="#efb96f" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M389 338h42m-13-13 13 13-13 13M769 338h42m-13-13 13 13-13 13"/>
+  </g>
+  <text x="75" y="548" fill="#b8d2ce" font-size="25">谁能先稳住普通人的消费与尊严，谁才能接住 AI 时代的下一轮增长。</text>
+</g>
+</svg>

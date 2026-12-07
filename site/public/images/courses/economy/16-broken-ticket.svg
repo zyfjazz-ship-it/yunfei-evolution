@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" role="img" aria-labelledby="title desc">
+<title id="title">工业社会两百年旧循环与 AI 冲击断口示意图</title>
+<desc id="desc">展示人干活换工资、拿工资消费、企业赚利润再雇人的旧循环，以及 AI 冲击工作换工资这一关键连接处的断口。</desc>
+<rect width="960" height="460" rx="20" fill="#f7f4ee"/>
+<g font-family="system-ui, -apple-system, sans-serif">
+  <!-- Top-left node: 人干活 -->
+  <rect x="130" y="74" width="210" height="84" rx="42" fill="#1b494e"/>
+  <text x="235" y="125" text-anchor="middle" fill="#f7f4ee" font-size="26" font-weight="700">普通人干活</text>
+
+  <!-- Top-right node: 拿工资 -->
+  <rect x="620" y="74" width="210" height="84" rx="42" fill="#1b494e"/>
+  <text x="725" y="125" text-anchor="middle" fill="#f7f4ee" font-size="26" font-weight="700">拿到工资</text>
+
+  <!-- Bottom-right node: 买商品 -->
+  <rect x="620" y="302" width="210" height="84" rx="42" fill="#477f76"/>
+  <text x="725" y="353" text-anchor="middle" fill="#f7f4ee" font-size="26" font-weight="700">买工厂商品</text>
+
+  <!-- Bottom-left node: 扩大雇人 -->
+  <rect x="130" y="302" width="210" height="84" rx="42" fill="#477f76"/>
+  <text x="235" y="353" text-anchor="middle" fill="#f7f4ee" font-size="26" font-weight="700">企业再雇人</text>
+
+  <!-- Intact arrows (Right down, Bottom left, Left up) -->
+  <g stroke="#285f63" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M725 170 v116 m-12-14 12 14 12-14"/>
+    <path d="M606 344 H356 m14-12 -14 12 14 12"/>
+    <path d="M235 288 V172 m-12 14 12-14 12 14"/>
+  </g>
+
+  <!-- Broken top arrow with AI wedge -->
+  <g stroke="#b84a39" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M356 116 H445" stroke-dasharray="10 8"/>
+    <path d="M515 116 H606 m-14-12 14 12 -14 12" stroke-dasharray="10 8"/>
+  </g>
+
+  <!-- AI impact badge in the break -->
+  <polygon points="480,54 522,116 480,178 438,116" fill="#c98c51" stroke="#b84a39" stroke-width="4"/>
+  <text x="480" y="125" text-anchor="middle" fill="#173d3e" font-size="26" font-weight="800">AI</text>
+  <text x="480" y="214" text-anchor="middle" fill="#b84a39" font-size="20" font-weight="700">旧入场券出现裂口</text>
+</g>
+</svg>
