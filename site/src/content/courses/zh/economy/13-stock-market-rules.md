@@ -50,6 +50,12 @@ quiz:
 
 今天不聊K线和心态，我们就搞清楚两件事：A股的规则，为什么从一开始就决定了大多数人的命运？和普通人什么时候才适合进场？
 
+## 本课视频
+
+<div class="video-embed"><iframe src="https://player.bilibili.com/player.html?bvid=BV1aFkQzpEzE&amp;page=1&amp;autoplay=0" title="为什么少数人在A股稳稳赚钱，大部分人却只能赔钱？" loading="lazy" allowfullscreen></iframe></div>
+
+[在 B 站打开视频](https://www.bilibili.com/video/BV1aFkQzpEzE/)
+
 ---
 
 ## 第一层：你以为你在投资，其实你在替人买单
