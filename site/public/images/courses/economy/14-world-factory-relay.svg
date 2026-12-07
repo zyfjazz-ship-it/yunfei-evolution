@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<title id="title">“世界工厂”轮动过后，为什么日本、东南亚和中国走向了截然不同的命运？</title>
+<desc id="desc">展示战后东亚产业轮动、1997-1998金融风暴与外汇防水隔板如何决定不同经济体的命运走向。</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop stop-color="#102f34"/>
+    <stop offset="1" stop-color="#285f63"/>
+  </linearGradient>
+</defs>
+<rect width="1200" height="675" fill="url(#bg)"/>
+<g font-family="system-ui, sans-serif">
+  <text x="72" y="102" fill="#f2f7f4" font-size="42" font-weight="700">“世界工厂”轮动后的命运分化</text>
+  <text x="75" y="152" fill="#b8d2ce" font-size="25">从 1997 索罗斯风暴、1998 香港保卫战到外汇“防水隔板”</text>
+  <text x="1040" y="110" fill="#f2f7f4" font-family="Georgia, serif" font-size="74">14</text>
+
+  <rect x="70" y="238" width="300" height="200" rx="24" fill="#f2e3c8"/>
+  <text x="105" y="305" fill="#173d3e" font-size="33" font-weight="700">产业大轮动</text>
+  <text x="105" y="355" fill="#426b66" font-size="23">日本 → 东南亚 → 中国</text>
+  <text x="105" y="392" fill="#426b66" font-size="21">制造接力改写区域格局</text>
+
+  <rect x="450" y="238" width="300" height="200" rx="24" fill="#477f76"/>
+  <text x="485" y="305" fill="#f2f7f4" font-size="33" font-weight="700">1997–1998 风暴</text>
+  <text x="485" y="355" fill="#e1f1eb" font-size="23">固定汇率 + 高杠杆短债</text>
+  <text x="485" y="392" fill="#e1f1eb" font-size="21">谁有防水隔板，谁能扛住</text>
+
+  <rect x="830" y="238" width="300" height="200" rx="24" fill="#c98c51"/>
+  <text x="865" y="305" fill="#173d3e" font-size="33" font-weight="700">隐性收割升级</text>
+  <text x="865" y="355" fill="#173d3e" font-size="23">明抢变少，暗流更深</text>
+  <text x="865" y="392" fill="#173d3e" font-size="21">潮汐、专利与规则定价权</text>
+
+  <g stroke="#efb96f" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M389 338h42m-13-13 13 13-13 13M769 338h42m-13-13 13 13-13 13"/>
+  </g>
+  <text x="75" y="548" fill="#b8d2ce" font-size="25">泡沫破灭后消失的只是纸面数字，港口、电网与定价权才是跨周期硬资产。</text>
+</g>
+</svg>
