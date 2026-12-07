@@ -4,6 +4,7 @@ description: "我们班最喜欢什么运动？先问一问同学，把答案做
 lang: "zh"
 track: "math"
 lesson: 26
+publishedAt: "2026-10-29T18:59:28+08:00"
 tags: ["频数", "条形图", "取样"]
 image: "images/courses/math/unit-5.svg"
 imageAlt: "第五单元数据与概率的生活数学插图"

@@ -4,6 +4,7 @@ description: "有A、B、C、D四项活动要安排：A要在B前面，C不能�
 lang: "zh"
 track: "math"
 lesson: 22
+publishedAt: "2026-10-29T18:59:28+08:00"
 tags: ["时间区间", "先后约束", "冲突"]
 image: "images/courses/math/unit-4.svg"
 imageAlt: "第四单元条件与推理的生活数学插图"

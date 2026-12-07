@@ -4,6 +4,7 @@ description: "从一笔跨境交易出发，看贸易逆差、资本流入和全
 lang: "zh"
 track: "economy"
 lesson: 6
+publishedAt: "2026-10-29T18:33:46+08:00"
 tags: ["国际收支", "贸易", "资本流动"]
 image: "/images/courses/economy/06-balance-payments.svg"
 imageAlt: "世界与美国之间商品流入、资本流回和美元结算的双向循环"

@@ -4,6 +4,7 @@ description: "产业增长不等于投资回报；真正要找的是能保留利
 lang: "zh"
 track: "economy"
 lesson: 5
+publishedAt: "2026-10-29T18:33:46+08:00"
 tags: ["AI", "估值", "财富分配"]
 image: "/images/courses/economy/05-ai-wealth.svg"
 imageAlt: "AI生产力通过基础设施、利润股权、劳动技能和公众参与分配的示意图"

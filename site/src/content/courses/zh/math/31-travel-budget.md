@@ -4,6 +4,7 @@ description: "两个人出去玩一天，最多花500元，还要先留出50元�
 lang: "zh"
 track: "math"
 lesson: 31
+publishedAt: "2026-10-29T18:59:28+08:00"
 tags: ["预算", "分类", "加减", "预备金"]
 image: "images/courses/math/unit-6.svg"
 imageAlt: "第六单元规划与决策的生活数学插图"

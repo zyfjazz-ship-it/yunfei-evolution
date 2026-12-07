@@ -4,6 +4,7 @@ description: "承接上一课的经济增长与生产力，从分红、退市与
 lang: "zh"
 track: "economy"
 lesson: 13
+publishedAt: "2026-12-02T13:29:59+08:00"
 tags: ["A股规则", "股东回报", "定价权", "新国九条"]
 image: "/images/courses/economy/13-stock-market-rules.svg"
 imageAlt: "行业增长、公司利润与市场制度三道坎的关系示意图"

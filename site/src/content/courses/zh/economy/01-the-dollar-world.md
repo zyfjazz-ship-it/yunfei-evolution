@@ -4,6 +4,7 @@ description: "把美元、美国国债与美国股票拆开，看全球资金为
 lang: "zh"
 track: "economy"
 lesson: 1
+publishedAt: "2026-10-29T18:33:46+08:00"
 tags: ["美元", "美债", "美股"]
 image: "/images/courses/economy/01-dollar-world.svg"
 imageAlt: "全球商品、美元收入、全球资本与美国资产之间的循环图"

@@ -4,6 +4,7 @@ description: "3张一样大的披萨，要平均分给4个人。每个人能分�
 lang: "zh"
 track: "math"
 lesson: 13
+publishedAt: "2026-10-29T18:59:28+08:00"
 tags: ["分数", "等分", "等值分数"]
 image: "images/courses/math/unit-3.svg"
 imageAlt: "第三单元比例与变化的生活数学插图"

@@ -4,6 +4,7 @@ description: "从一杯咖啡和一笔贷款出发，看懂信用、收入、利
 lang: "zh"
 track: "economy"
 lesson: 12
+publishedAt: "2026-11-27T17:07:07+08:00"
 tags: ["经济运行", "信用", "债务周期", "生产力"]
 image: "/images/courses/economy/12-economic-machine.svg"
 imageAlt: "交易、信用和债务周期影响经济运行的示意图"

@@ -4,6 +4,7 @@ description: "18个人去野餐。水、纸杯和水果要准备多少才够？�
 lang: "zh"
 track: "math"
 lesson: 33
+publishedAt: "2026-10-29T18:59:28+08:00"
 tags: ["人均量", "包装取整", "库存"]
 image: "images/courses/math/unit-6.svg"
 imageAlt: "第六单元规划与决策的生活数学插图"

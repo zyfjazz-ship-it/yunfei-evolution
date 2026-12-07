@@ -4,6 +4,7 @@ description: "5天的步数是4000、5000、5000、6000和20000步。有人说�
 lang: "zh"
 track: "math"
 lesson: 27
+publishedAt: "2026-10-29T18:59:28+08:00"
 tags: ["平均数", "中位数", "众数"]
 image: "images/courses/math/unit-5.svg"
 imageAlt: "第五单元数据与概率的生活数学插图"

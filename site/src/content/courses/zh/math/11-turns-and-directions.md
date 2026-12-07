@@ -4,6 +4,7 @@ description: "不用手指指路，只能说“向前走、左转、右转”。
 lang: "zh"
 track: "math"
 lesson: 11
+publishedAt: "2026-10-29T18:59:28+08:00"
 tags: ["直角", "方向", "旋转角"]
 image: "images/courses/math/unit-2.svg"
 imageAlt: "第二单元测量与空间的生活数学插图"

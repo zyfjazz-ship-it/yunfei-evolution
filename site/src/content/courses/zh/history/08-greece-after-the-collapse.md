@@ -4,6 +4,7 @@ description: "青铜时代崩溃、迈锡尼宫殿消失与“黑暗时代”，
 lang: "zh"
 track: "history"
 lesson: 8
+publishedAt: "2026-10-29T18:33:46+08:00"
 tags: ["迈锡尼", "青铜时代崩溃", "城邦"]
 image: "https://commons.wikimedia.org/wiki/Special:FilePath/The%20Lion%20Gate%2C%20Mycenae.jpg?width=1800"
 imageAlt: "迈锡尼卫城的狮子门"

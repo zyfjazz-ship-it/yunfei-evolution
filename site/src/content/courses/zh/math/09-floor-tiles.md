@@ -4,6 +4,7 @@ description: "一个房间长5米、宽4米，中间有1平方米不能铺地板
 lang: "zh"
 track: "math"
 lesson: 9
+publishedAt: "2026-10-29T18:59:28+08:00"
 tags: ["面积", "单位方格", "长乘宽"]
 image: "images/courses/math/unit-2.svg"
 imageAlt: "第二单元测量与空间的生活数学插图"

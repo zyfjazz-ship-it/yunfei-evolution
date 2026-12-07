@@ -4,6 +4,7 @@ description: "你要买3盒东西。A店每盒40元，买2盒送1盒；B店每�
 lang: "zh"
 track: "math"
 lesson: 15
+publishedAt: "2026-10-29T18:59:28+08:00"
 tags: ["百分数", "折扣", "单位价格"]
 image: "images/courses/math/unit-3.svg"
 imageAlt: "第三单元比例与变化的生活数学插图"

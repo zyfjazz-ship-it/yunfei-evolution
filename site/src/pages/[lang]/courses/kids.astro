@@ -27,6 +27,13 @@ const hrefFor = (id: string) => {
   const [, track, ...slugParts] = id.split("/");
   return `${base}zh/courses/${track}/${slugParts.join("/").replace(/\.md$/, "")}/`;
 };
+const formatPublishedDate = (publishedAt: string) =>
+  new Intl.DateTimeFormat(isZh ? "zh-CN" : "en", {
+    timeZone: "Asia/Shanghai",
+    year: "numeric",
+    month: isZh ? "long" : "short",
+    day: "numeric",
+  }).format(new Date(publishedAt));
 ---
 
 <BaseLayout
@@ -118,7 +125,7 @@ const hrefFor = (id: string) => {
                 <a class="lesson-card" data-sort-key={lesson.data.lesson} href={hrefFor(lesson.id)} aria-label={`${isZh ? "打开" : "Open"}：${lesson.data.title}`}>
                   <span class="lesson-no">{String(lesson.data.lesson).padStart(2, "0")}</span>
                   <div>
-                    <p>{isZh ? "生活数学与逻辑思考" : "Practical math and logic"}</p>
+                    <p>{isZh ? "生活数学与逻辑思考" : "Practical math and logic"} · <time datetime={lesson.data.publishedAt}>{formatPublishedDate(lesson.data.publishedAt)}</time></p>
                     <h4>{lesson.data.title.replace(/^第\d+课｜/, "")}</h4>
                     <span class="description">{lesson.data.description}</span>
                     <ul aria-label={isZh ? "关键词" : "Keywords"}>

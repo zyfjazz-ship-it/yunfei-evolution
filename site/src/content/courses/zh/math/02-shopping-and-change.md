@@ -4,6 +4,7 @@ description: "你有30元，要给两个人买早餐，至少买1种饮料和2�
 lang: "zh"
 track: "math"
 lesson: 2
+publishedAt: "2026-10-29T18:59:28+08:00"
 tags: ["小数加减", "凑整", "找零校验"]
 image: "images/courses/math/unit-1.svg"
 imageAlt: "第一单元数量与估算的生活数学插图"

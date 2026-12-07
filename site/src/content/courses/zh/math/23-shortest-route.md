@@ -4,6 +4,7 @@ description: "从起点到终点有好几条路，每一段路的长度都不一
 lang: "zh"
 track: "math"
 lesson: 23
+publishedAt: "2026-10-29T18:59:28+08:00"
 tags: ["图", "节点", "边", "最短路径"]
 image: "images/courses/math/unit-4.svg"
 imageAlt: "第四单元条件与推理的生活数学插图"

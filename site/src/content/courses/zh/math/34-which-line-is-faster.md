@@ -4,6 +4,7 @@ description: "你面前有两条队。A队4个人，每人大约2分钟；B队6�
 lang: "zh"
 track: "math"
 lesson: 34
+publishedAt: "2026-10-29T18:59:28+08:00"
 tags: ["服务时间", "平均值", "波动", "模型"]
 image: "images/courses/math/unit-6.svg"
 imageAlt: "第六单元规划与决策的生活数学插图"

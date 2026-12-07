@@ -4,6 +4,7 @@ description: "你想记录一周的天气。每天要记下哪些信息，别人
 lang: "zh"
 track: "math"
 lesson: 25
+publishedAt: "2026-10-29T18:59:28+08:00"
 tags: ["数据表", "变量", "单位"]
 image: "images/courses/math/unit-5.svg"
 imageAlt: "第五单元数据与概率的生活数学插图"

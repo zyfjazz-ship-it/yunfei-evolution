@@ -4,6 +4,7 @@ description: "每2杯果汁要加3杯水。做10杯饮料时，果汁和水各�
 lang: "zh"
 track: "math"
 lesson: 14
+publishedAt: "2026-10-29T18:59:28+08:00"
 tags: ["比", "等比放大", "单位份"]
 image: "images/courses/math/unit-3.svg"
 imageAlt: "第三单元比例与变化的生活数学插图"

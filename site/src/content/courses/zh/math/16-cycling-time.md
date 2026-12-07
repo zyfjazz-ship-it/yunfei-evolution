@@ -4,6 +4,7 @@ description: "学校离家3千米。走路每小时4千米，骑车每小时12�
 lang: "zh"
 track: "math"
 lesson: 16
+publishedAt: "2026-10-29T18:59:28+08:00"
 tags: ["路程", "速度", "时间"]
 image: "images/courses/math/unit-3.svg"
 imageAlt: "第三单元比例与变化的生活数学插图"

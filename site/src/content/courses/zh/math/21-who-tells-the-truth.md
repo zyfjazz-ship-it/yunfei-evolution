@@ -4,6 +4,7 @@ description: "红、蓝、绿三个盒子里，只有一个藏着球。甲说在
 lang: "zh"
 track: "math"
 lesson: 21
+publishedAt: "2026-10-29T18:59:28+08:00"
 tags: ["命题", "否定", "排除法"]
 image: "images/courses/math/unit-4.svg"
 imageAlt: "第四单元条件与推理的生活数学插图"

@@ -4,6 +4,7 @@ description: "理解折现、债券价格和资产估值，看到利率怎样改
 lang: "zh"
 track: "economy"
 lesson: 3
+publishedAt: "2026-10-29T18:33:46+08:00"
 tags: ["利率", "债券", "折现"]
 image: "/images/courses/economy/03-interest-gravity.svg"
 imageAlt: "高利率和低利率下未来现金流现值变化的曲线图"

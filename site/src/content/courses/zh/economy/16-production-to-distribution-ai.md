@@ -4,6 +4,7 @@ description: "拆解后发大国从拼生产转向重分配为什么难，AI 如
 lang: "zh"
 track: "economy"
 lesson: 16
+publishedAt: "2026-12-07T18:45:22+08:00"
 tags: ["财富分配", "AI冲击", "内需转型", "普通人自保"]
 image: "/images/courses/economy/16-production-to-distribution-ai.svg"
 imageAlt: "旧引擎撞墙、AI 冲击工作换工资循环以及新分配系统与普通人自保的关系示意图"

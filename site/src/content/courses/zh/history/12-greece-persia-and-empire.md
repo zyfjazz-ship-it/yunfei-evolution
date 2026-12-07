@@ -4,6 +4,7 @@ description: "从伊奥尼亚起义到萨拉米斯海战，看战争、银矿与
 lang: "zh"
 track: "history"
 lesson: 12
+publishedAt: "2026-11-10T14:40:17+08:00"
 tags: ["希波战争", "雅典", "波斯帝国", "提洛同盟"]
 image: "/images/courses/history/12-greece-persia-and-empire.svg"
 imageAlt: "从波斯与希腊城邦冲突、舰队战争到雅典同盟的因果图"

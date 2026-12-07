@@ -4,6 +4,7 @@ description: "从8道菜里选一顿饭：三类食物都要有，至少有1份�
 lang: "zh"
 track: "math"
 lesson: 32
+publishedAt: "2026-10-29T18:59:28+08:00"
 tags: ["约束", "组合", "营养数据"]
 image: "images/courses/math/unit-6.svg"
 imageAlt: "第六单元规划与决策的生活数学插图"

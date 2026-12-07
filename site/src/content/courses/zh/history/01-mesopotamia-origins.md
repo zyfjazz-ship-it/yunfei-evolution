@@ -4,6 +4,7 @@ description: "从农业、灌溉和剩余出发，看复杂社会为什么率先
 lang: "zh"
 track: "history"
 lesson: 1
+publishedAt: "2026-10-29T18:33:46+08:00"
 tags: ["两河流域", "农业革命", "剩余"]
 image: "https://commons.wikimedia.org/wiki/Special:FilePath/Warka%20vase%20%28360%29.jpg?width=1800"
 imageAlt: "乌鲁克出土的瓦尔卡花瓶，浮雕表现谷物、牲畜、献礼者与神庙秩序"

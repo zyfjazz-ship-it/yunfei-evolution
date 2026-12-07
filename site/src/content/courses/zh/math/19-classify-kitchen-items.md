@@ -4,6 +4,7 @@ description: "这里有12件厨房用品。哪些可以加热？哪些可以重�
 lang: "zh"
 track: "math"
 lesson: 19
+publishedAt: "2026-10-29T18:59:28+08:00"
 tags: ["集合", "分类标准", "交集"]
 image: "images/courses/math/unit-4.svg"
 imageAlt: "第四单元条件与推理的生活数学插图"

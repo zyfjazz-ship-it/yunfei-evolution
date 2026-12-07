@@ -4,6 +4,7 @@ description: "手机现在有70%的电（满电是100%）。看视频每20分钟
 lang: "zh"
 track: "math"
 lesson: 18
+publishedAt: "2026-10-29T18:59:28+08:00"
 tags: ["百分比", "变化率", "线性估计"]
 image: "images/courses/math/unit-3.svg"
 imageAlt: "第三单元比例与变化的生活数学插图"

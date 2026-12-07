@@ -4,6 +4,7 @@ description: "神庙、文字和早期王权怎样把分散的人、粮食与承
 lang: "zh"
 track: "history"
 lesson: 3
+publishedAt: "2026-10-29T18:33:46+08:00"
 tags: ["神庙", "文字", "王权"]
 image: "https://commons.wikimedia.org/wiki/Special:FilePath/Warka%20Vase%2C%20Top%20Register.jpg?width=1600"
 imageAlt: "瓦尔卡花瓶顶层浮雕中的献礼队伍与神庙人物"

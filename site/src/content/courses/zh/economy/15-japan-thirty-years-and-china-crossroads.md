@@ -4,6 +4,7 @@ description: "拆解日本本土停滞与“海外日本”的分裂、中日面
 lang: "zh"
 track: "economy"
 lesson: 15
+publishedAt: "2026-12-07T17:41:21+08:00"
 tags: ["日本三十年", "海外日本", "产业换挡", "资本市场"]
 image: "/images/courses/economy/15-japan-china-crossroads.svg"
 imageAlt: "分裂的日本三十年、中国新赛道筹码与内需分配胜负手的关系示意图"

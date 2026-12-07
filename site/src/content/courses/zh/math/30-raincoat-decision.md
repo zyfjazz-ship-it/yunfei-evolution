@@ -4,6 +4,7 @@ description: "天气可能晴，也可能下雨。带雨衣、带伞，还是都
 lang: "zh"
 track: "math"
 lesson: 30
+publishedAt: "2026-10-29T18:59:28+08:00"
 tags: ["风险", "后果", "决策表"]
 image: "images/courses/math/unit-5.svg"
 imageAlt: "第五单元数据与概率的生活数学插图"

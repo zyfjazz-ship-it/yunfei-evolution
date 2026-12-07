@@ -4,6 +4,7 @@ description: "跟着雅典人走过战争后的街道，看看神庙、戏剧和
 lang: "zh"
 track: "history"
 lesson: 13
+publishedAt: "2026-11-10T15:55:42+08:00"
 tags: ["雅典", "帕特农神庙", "古希腊戏剧", "雅典民主"]
 image: "/images/courses/history/13-athens-golden-age.svg"
 imageAlt: "从战争后的雅典，到同盟、神庙和不同人的生活"

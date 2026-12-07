@@ -4,6 +4,7 @@ description: "城市为何走向远距离贸易、冲突与帝国，也第一次
 lang: "zh"
 track: "history"
 lesson: 4
+publishedAt: "2026-10-29T18:33:46+08:00"
 tags: ["阿卡德", "白银", "史诗"]
 image: "https://commons.wikimedia.org/wiki/Special:FilePath/Sargon%20of%20Akkad.jpg?width=1400"
 imageAlt: "通常被认为表现萨尔贡或纳拉姆辛的阿卡德青铜头像"

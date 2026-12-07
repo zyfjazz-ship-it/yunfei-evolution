@@ -4,6 +4,7 @@ description: "稳定的洪水、狭长的地理和征收—储存—再分配体
 lang: "zh"
 track: "history"
 lesson: 5
+publishedAt: "2026-10-29T18:33:46+08:00"
 tags: ["尼罗河", "法老", "金字塔"]
 image: "https://commons.wikimedia.org/wiki/Special:FilePath/Narmer%20Palette.jpg?width=1800"
 imageAlt: "纳尔迈调色板正反两面，表现戴上下埃及王冠的统治者"

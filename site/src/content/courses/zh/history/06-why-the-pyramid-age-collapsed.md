@@ -4,6 +4,7 @@ description: "地方权力、财政分散与气候压力怎样叠加，让一台
 lang: "zh"
 track: "history"
 lesson: 6
+publishedAt: "2026-10-29T18:33:46+08:00"
 tags: ["第一中间期", "财政", "国家周期"]
 image: "https://commons.wikimedia.org/wiki/Special:FilePath/Giza%20Pyramids%20Panorama.jpg?width=1800"
 imageAlt: "吉萨高原上的三座主要金字塔"

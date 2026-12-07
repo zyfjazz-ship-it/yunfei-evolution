@@ -4,6 +4,7 @@ description: "现在是零下4℃，升高7℃以后是多少度？如果从3℃
 lang: "zh"
 track: "math"
 lesson: 6
+publishedAt: "2026-10-29T18:59:28+08:00"
 tags: ["正负数", "数轴", "差值"]
 image: "images/courses/math/unit-1.svg"
 imageAlt: "第一单元数量与估算的生活数学插图"

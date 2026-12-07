@@ -4,6 +4,7 @@ description: "活动室着火时，大家要走到安全出口。哪条路又快
 lang: "zh"
 track: "math"
 lesson: 35
+publishedAt: "2026-10-29T18:59:28+08:00"
 tags: ["路线", "时间", "容量", "冗余"]
 image: "images/courses/math/unit-6.svg"
 imageAlt: "第六单元规划与决策的生活数学插图"

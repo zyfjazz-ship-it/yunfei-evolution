@@ -4,6 +4,7 @@ description: "你有24米篱笆，还要留一个2米宽的门。能围出什么
 lang: "zh"
 track: "math"
 lesson: 8
+publishedAt: "2026-10-29T18:59:28+08:00"
 tags: ["周长", "加法", "乘法", "缺口"]
 image: "images/courses/math/unit-2.svg"
 imageAlt: "第二单元测量与空间的生活数学插图"

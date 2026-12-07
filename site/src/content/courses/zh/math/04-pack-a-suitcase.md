@@ -4,6 +4,7 @@ description: "行李箱最多装7千克。请从物品卡里至少选4件，怎�
 lang: "zh"
 track: "math"
 lesson: 4
+publishedAt: "2026-10-29T18:59:28+08:00"
 tags: ["克与千克", "加法", "上限约束"]
 image: "images/courses/math/unit-1.svg"
 imageAlt: "第一单元数量与估算的生活数学插图"

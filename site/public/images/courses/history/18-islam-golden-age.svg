@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">商路上的新信仰：伊斯兰教与黄金时代</title>
+  <desc id="desc">时间线标出622年麦加与麦地那、9世纪巴格达智慧宫与1258年巴格达遇袭三个节点。</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#452326"/><stop offset="1" stop-color="#85452f"/></linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="74" y="92" fill="#efd7b6" font-size="28">文明与历史</text>
+    <text x="73" y="193" fill="#fff3df" font-size="52" font-family="'Songti SC','STSong',serif">商路上的新信仰：伊斯兰教与黄金时代</text>
+    <text x="75" y="249" fill="#f2d7b8" font-size="29">从麦加商队、巴格达智慧宫到西班牙科尔多瓦</text>
+    <text x="1120" y="108" text-anchor="end" fill="#e7b68e" font-family="Georgia,serif" font-size="78">18</text>
+    <path d="M201 437 H995" stroke="#d5ac80" stroke-width="3"/>
+    <g fill="#f3d0a0" text-anchor="middle" font-family="Georgia,serif" font-size="55">
+      <text x="200" y="402">622</text><text x="600" y="402">800s</text><text x="995" y="402">1258</text>
+    </g>
+    <g fill="#f4dfbd" stroke="#78432f" stroke-width="4">
+      <circle cx="200" cy="437" r="11"/><circle cx="600" cy="437" r="11"/><circle cx="995" cy="437" r="11"/>
+    </g>
+    <g text-anchor="middle" fill="#fff5e9" font-size="36">
+      <text x="200" y="505">麦加与麦地那</text><text x="600" y="505">巴格达</text><text x="995" y="505">巴格达遇袭</text>
+    </g>
+    <g text-anchor="middle" fill="#f3d5b9" font-size="26">
+      <text x="200" y="559">新信仰在商路上成型</text><text x="600" y="559">智慧宫与翻译黄金时代</text><text x="995" y="559">外敌重创与商路变局</text>
+    </g>
+  </g>
+</svg>

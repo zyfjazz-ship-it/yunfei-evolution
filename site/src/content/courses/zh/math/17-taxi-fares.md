@@ -4,6 +4,7 @@ description: "出租车前3千米一共12元，超过3千米后，每多1千米�
 lang: "zh"
 track: "math"
 lesson: 17
+publishedAt: "2026-10-29T18:59:28+08:00"
 tags: ["起步价", "分段计费", "函数表"]
 image: "images/courses/math/unit-3.svg"
 imageAlt: "第三单元比例与变化的生活数学插图"

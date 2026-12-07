@@ -4,6 +4,7 @@ description: "把迈锡尼、特洛伊、《伊利亚特》《奥德赛》和斯
 lang: "zh"
 track: "history"
 lesson: 10
+publishedAt: "2026-11-02T21:55:32+08:00"
 tags: ["迈锡尼", "荷马史诗", "特洛伊", "城邦"]
 image: "https://commons.wikimedia.org/wiki/Special:FilePath/Odysseus%20Sirens%20BM%20E440%20n2.jpg?width=1800"
 imageAlt: "古希腊红绘陶器上奥德修斯被绑在桅杆、乘船经过海妖的场景"

@@ -4,6 +4,7 @@ description: "资本并不只追逐涨幅，它同时寻找安全、流动性、
 lang: "zh"
 track: "economy"
 lesson: 2
+publishedAt: "2026-10-29T18:33:46+08:00"
 tags: ["风险", "回报", "资产"]
 image: "/images/courses/economy/02-capital-seeks.svg"
 imageAlt: "安全、流动性、收益与未来财富索取权四个资本目标"

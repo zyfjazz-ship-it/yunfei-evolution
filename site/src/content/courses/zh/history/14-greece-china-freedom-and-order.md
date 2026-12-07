@@ -4,6 +4,7 @@ description: "从战后的雅典和春秋战国的中国出发，听几位思想
 lang: "zh"
 track: "history"
 lesson: 14
+publishedAt: "2026-11-12T17:56:47+08:00"
 tags: ["苏格拉底", "孔子", "庄子", "自由与秩序"]
 image: "/images/courses/history/14-greece-china-freedom-and-order.svg"
 imageAlt: "苏格拉底追问、孔子思考人与人的关系、庄子反思固定标准的示意图"

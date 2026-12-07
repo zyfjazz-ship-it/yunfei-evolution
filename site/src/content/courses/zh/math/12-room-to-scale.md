@@ -4,6 +4,7 @@ description: "房间实际长4米、宽3米，纸上1厘米代表实际50厘米�
 lang: "zh"
 track: "math"
 lesson: 12
+publishedAt: "2026-10-29T18:59:28+08:00"
 tags: ["比例尺", "对应长度", "可行性检验"]
 image: "images/courses/math/unit-2.svg"
 imageAlt: "第二单元测量与空间的生活数学插图"

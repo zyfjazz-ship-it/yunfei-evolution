@@ -4,6 +4,7 @@ description: "跟随犹太人的命运，看家园、流散、宗教和经典怎
 lang: "zh"
 track: "history"
 lesson: 16
+publishedAt: "2026-11-19T17:39:09+08:00"
 tags: ["犹太人", "犹太教", "流散", "基督教"]
 image: "/images/courses/history/16-jewish-people.svg"
 imageAlt: "家园与王国、征服与流散、信仰与传播的历史关系示意图"

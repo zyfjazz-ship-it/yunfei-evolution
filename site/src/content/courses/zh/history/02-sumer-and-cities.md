@@ -4,6 +4,7 @@ description: "乌鲁克不是一群房子的集合，而是灌溉、分工、粮
 lang: "zh"
 track: "history"
 lesson: 2
+publishedAt: "2026-10-29T18:33:46+08:00"
 tags: ["苏美尔", "乌鲁克", "城市"]
 image: "https://commons.wikimedia.org/wiki/Special:FilePath/Standard%20of%20ur.jpg?width=1600"
 imageAlt: "乌尔军旗上的宴饮、劳动与战争场景"

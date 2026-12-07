@@ -4,6 +4,7 @@ description: "从宫殿崩溃、土地压力与海外贸易出发，看军役、
 lang: "zh"
 track: "history"
 lesson: 11
+publishedAt: "2026-11-09T22:14:01+08:00"
 tags: ["希腊城邦", "雅典民主", "梭伦", "克里斯提尼"]
 image: "/images/courses/history/11-from-heroes-to-citizens.svg"
 imageAlt: "从倒塌宫殿、航海与重装步兵、债务危机到公民大会的连续因果图"

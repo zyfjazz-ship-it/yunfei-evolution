@@ -4,6 +4,7 @@ description: "从一笔买房贷款出发，看信用扩张、资产上涨、抵
 lang: "zh"
 track: "economy"
 lesson: 8
+publishedAt: "2026-10-30T12:36:07+08:00"
 tags: ["债务周期", "信用", "资产价格", "金融危机"]
 image: "/images/courses/economy/08-debt-cycle.svg"
 imageAlt: "信用推动资产价格上升，又在收入不足时反向收缩的债务周期"

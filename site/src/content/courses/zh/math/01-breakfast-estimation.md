@@ -4,6 +4,7 @@ description: "桌上有一堆瓶盖，假装它们是包子。你能又快又准
 lang: "zh"
 track: "math"
 lesson: 1
+publishedAt: "2026-10-29T18:59:28+08:00"
 tags: ["估算", "分组计数", "加法检验"]
 image: "images/courses/math/unit-1.svg"
 imageAlt: "第一单元数量与估算的生活数学插图"

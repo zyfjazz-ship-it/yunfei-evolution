@@ -4,6 +4,7 @@ description: "这张图看起来变化特别大，真的有那么大吗？请看
 lang: "zh"
 track: "math"
 lesson: 28
+publishedAt: "2026-10-29T18:59:28+08:00"
 tags: ["坐标轴", "截断", "比例"]
 image: "images/courses/math/unit-5.svg"
 imageAlt: "第五单元数据与概率的生活数学插图"

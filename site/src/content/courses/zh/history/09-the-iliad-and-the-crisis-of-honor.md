@@ -4,6 +4,7 @@ description: "借阿喀琉斯与阿伽门农的冲突，看荣誉、服从、联
 lang: "zh"
 track: "history"
 lesson: 9
+publishedAt: "2026-10-29T18:33:46+08:00"
 tags: ["荷马史诗", "特洛伊", "荣誉政治"]
 image: "https://commons.wikimedia.org/wiki/Special:FilePath/Chryses%20Agamemnon%20Louvre%20K1.jpg?width=1800"
 imageAlt: "古希腊红绘陶器上的祭司克律塞斯向阿伽门农请求赎回女儿的场景"

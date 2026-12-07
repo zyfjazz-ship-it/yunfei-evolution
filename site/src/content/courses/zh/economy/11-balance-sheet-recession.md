@@ -4,6 +4,7 @@ description: "从家庭账本出发，理解资产下跌、债务负担与需求
 lang: "zh"
 track: "economy"
 lesson: 11
+publishedAt: "2026-11-10T14:04:35+08:00"
 tags: ["资产负债表衰退", "债务通缩", "信用收缩"]
 image: "/images/courses/economy/11-balance-sheet-recession.svg"
 imageAlt: "资产下跌、债务负担与支出收缩的关系图"

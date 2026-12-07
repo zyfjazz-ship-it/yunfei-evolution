@@ -4,6 +4,7 @@ description: "从一次信用收缩出发，看降息、流动性支持、量化
 lang: "zh"
 track: "economy"
 lesson: 9
+publishedAt: "2026-10-30T15:50:13+08:00"
 tags: ["央行", "量化宽松", "流动性"]
 image: "/images/courses/economy/09-central-bank-liquidity.svg"
 imageAlt: "央行流动性经过银行、资产市场和信用需求传向实体经济的路径图"

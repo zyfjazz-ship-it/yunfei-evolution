@@ -30,6 +30,13 @@ const lessonHref = (id: string) => {
   const [, entryTrack, ...slugParts] = id.split("/");
   return `${base}zh/courses/${entryTrack}/${slugParts.join("/").replace(/\.md$/, "")}/`;
 };
+const formatPublishedDate = (publishedAt: string) =>
+  new Intl.DateTimeFormat(isZh ? "zh-CN" : "en", {
+    timeZone: "Asia/Shanghai",
+    year: "numeric",
+    month: isZh ? "long" : "short",
+    day: "numeric",
+  }).format(new Date(publishedAt));
 ---
 
 <BaseLayout lang={lang} title={config.label} description={config.lead} alternatePath={`/courses/${track}/`}>
@@ -60,7 +67,7 @@ const lessonHref = (id: string) => {
       {lessons.map((lesson) => <a data-sort-key={lesson.data.lesson} class:list={["lesson-card", track]} href={lessonHref(lesson.id)}>
         <span class="lesson-no">{String(lesson.data.lesson).padStart(2, "0")}</span>
         <div>
-          <p>{config.label}</p>
+          <p>{config.label} · <time datetime={lesson.data.publishedAt}>{formatPublishedDate(lesson.data.publishedAt)}</time></p>
           <h3>{lesson.data.title}</h3>
           <span class="description">{lesson.data.description}</span>
           <ul>{lesson.data.tags.map((tag) => <li>{tag}</li>)}</ul>

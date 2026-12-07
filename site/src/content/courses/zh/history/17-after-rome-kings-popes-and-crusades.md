@@ -4,6 +4,7 @@ description: "国王、教皇与十字军东征的故事，从查理曼在罗马
 lang: "zh"
 track: "history"
 lesson: 17
+publishedAt: "2026-11-27T14:55:59+08:00"
 tags: ["中世纪欧洲", "查理曼", "教皇", "十字军东征"]
 image: "/images/courses/history/17-after-rome.svg"
 imageAlt: "三幕时间线：800年在罗马加冕，1077年在卡诺莎求和，1204年君士坦丁堡遭洗劫"

@@ -4,6 +4,7 @@ description: "规则说：“如果下雨，就要带伞。”看到一个人带
 lang: "zh"
 track: "math"
 lesson: 20
+publishedAt: "2026-10-29T18:59:28+08:00"
 tags: ["充分条件", "必要信息", "逆命题"]
 image: "images/courses/math/unit-4.svg"
 imageAlt: "第四单元条件与推理的生活数学插图"

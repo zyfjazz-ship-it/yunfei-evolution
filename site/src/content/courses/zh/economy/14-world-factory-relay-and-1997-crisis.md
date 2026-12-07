@@ -4,6 +4,7 @@ description: "从战后东亚产业大轮动切入，拆解 1997 索罗斯风暴
 lang: "zh"
 track: "economy"
 lesson: 14
+publishedAt: "2026-12-07T16:53:32+08:00"
 tags: ["世界工厂", "亚洲金融危机", "香港保卫战", "外汇管制"]
 image: "/images/courses/economy/14-world-factory-relay.svg"
 imageAlt: "战后东亚产业轮动、1997-1998金融风暴与隐性收割升级的关系示意图"

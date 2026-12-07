@@ -4,6 +4,7 @@ description: "同样的升值，对出口企业、进口消费者、海外投资
 lang: "zh"
 track: "economy"
 lesson: 7
+publishedAt: "2026-10-29T18:33:46+08:00"
 tags: ["汇率", "人民币", "购买力"]
 image: "/images/courses/economy/07-exchange-rate.svg"
 imageAlt: "货币升值对出口企业和进口消费者影响不同的天平图"

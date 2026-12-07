@@ -4,6 +4,7 @@ description: "桌上有10颗石子，两个人轮流拿，每次只能拿1颗或
 lang: "zh"
 track: "math"
 lesson: 24
+publishedAt: "2026-10-29T18:59:28+08:00"
 tags: ["逆向推理", "不变量", "策略"]
 image: "images/courses/math/unit-4.svg"
 imageAlt: "第四单元条件与推理的生活数学插图"

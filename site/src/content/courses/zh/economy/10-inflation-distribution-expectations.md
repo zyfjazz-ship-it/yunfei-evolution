@@ -4,6 +4,7 @@ description: "从房子、汽车、蔬菜和黄金的不同价格变化出发，
 lang: "zh"
 track: "economy"
 lesson: 10
+publishedAt: "2026-10-31T15:09:26+08:00"
 tags: ["通胀", "供给与需求", "财富分配", "价格预期"]
 image: "/images/courses/economy/10-inflation-distribution-expectations.svg"
 imageAlt: "需求、供给、分配和预期共同作用于消费价格、资产价格与生产者利润的关系图"

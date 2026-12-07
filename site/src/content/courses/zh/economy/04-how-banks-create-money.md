@@ -4,6 +4,7 @@ description: "商业银行放贷如何同时创造存款，以及信用扩张为
 lang: "zh"
 track: "economy"
 lesson: 4
+publishedAt: "2026-10-29T18:33:46+08:00"
 tags: ["银行", "货币创造", "信用周期"]
 image: "/images/courses/economy/04-bank-money.svg"
 imageAlt: "贷款作为银行资产、存款作为银行负债同时出现的示意图"

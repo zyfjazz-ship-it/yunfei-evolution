@@ -4,6 +4,7 @@ description: "从亚历山大的远征与帝国分裂出发，看战争、迁徙
 lang: "zh"
 track: "history"
 lesson: 15
+publishedAt: "2026-11-13T15:23:52+08:00"
 tags: ["亚历山大", "希腊化时代", "埃及", "文化交流"]
 image: "/images/courses/history/15-alexander-cultural-encounters.svg"
 imageAlt: "从征服、人员流动到城市与文化交流的示意图"

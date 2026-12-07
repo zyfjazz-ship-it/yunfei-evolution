@@ -4,6 +4,7 @@ description: "请给4个人安排一天旅行：上午9点出发，下午6点结
 lang: "zh"
 track: "math"
 lesson: 36
+publishedAt: "2026-10-29T18:59:28+08:00"
 tags: ["建模", "证据", "权衡", "复盘"]
 image: "images/courses/math/unit-6.svg"
 imageAlt: "第六单元规划与决策的生活数学插图"

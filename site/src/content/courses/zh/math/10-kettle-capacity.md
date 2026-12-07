@@ -4,6 +4,7 @@ description: "6个人每人要喝350毫升水。2升的水壶够不够？2.5升�
 lang: "zh"
 track: "math"
 lesson: 10
+publishedAt: "2026-10-29T18:59:28+08:00"
 tags: ["毫升与升", "容量估计", "加减"]
 image: "images/courses/math/unit-2.svg"
 imageAlt: "第二单元测量与空间的生活数学插图"

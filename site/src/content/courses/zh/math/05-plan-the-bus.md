@@ -4,6 +4,7 @@ description: "你要在9点前到图书馆。走到车站要8分钟，坐车要2
 lang: "zh"
 track: "math"
 lesson: 5
+publishedAt: "2026-10-29T18:59:28+08:00"
 tags: ["时间间隔", "周期", "计划余量"]
 image: "images/courses/math/unit-1.svg"
 imageAlt: "第一单元数量与估算的生活数学插图"

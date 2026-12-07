@@ -4,6 +4,7 @@ description: "一个崩溃过的国家如何重建秩序，以及混乱如何改
 lang: "zh"
 track: "history"
 lesson: 7
+publishedAt: "2026-10-29T18:33:46+08:00"
 tags: ["中王国", "底比斯", "再统一"]
 image: "https://commons.wikimedia.org/wiki/Special:FilePath/MentuhotepII.jpg?width=1800"
 imageAlt: "孟图霍特普二世戴白冠的浮雕与王名框"

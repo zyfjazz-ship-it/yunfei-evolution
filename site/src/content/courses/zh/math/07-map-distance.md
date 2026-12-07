@@ -4,6 +4,7 @@ description: "去图书馆有几条路。请找一条不超过1.5千米、而且
 lang: "zh"
 track: "math"
 lesson: 7
+publishedAt: "2026-10-29T18:59:28+08:00"
 tags: ["路线长度", "单位换算", "多方案比较"]
 image: "images/courses/math/unit-2.svg"
 imageAlt: "第二单元测量与空间的生活数学插图"

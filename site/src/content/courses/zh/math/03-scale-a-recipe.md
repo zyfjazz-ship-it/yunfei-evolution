@@ -4,6 +4,7 @@ description: "这份食谱原来够2个人吃。现在要做给6个人，每样�
 lang: "zh"
 track: "math"
 lesson: 3
+publishedAt: "2026-10-29T18:59:28+08:00"
 tags: ["乘除法", "倍数", "反向检验"]
 image: "images/courses/math/unit-1.svg"
 imageAlt: "第一单元数量与估算的生活数学插图"

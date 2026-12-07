@@ -4,6 +4,7 @@ description: "袋子里有2个红球和1个蓝球。每次摸1个球，记下颜
 lang: "zh"
 track: "math"
 lesson: 29
+publishedAt: "2026-10-29T18:59:28+08:00"
 tags: ["等可能", "概率", "频率"]
 image: "images/courses/math/unit-5.svg"
 imageAlt: "第五单元数据与概率的生活数学插图"
