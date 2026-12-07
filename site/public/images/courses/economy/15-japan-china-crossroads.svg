@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<title id="title">日本“失去的三十年”真相，与今天中国的相似路口</title>
+<desc id="desc">拆解日本本土停滞与海外日本的分裂、中日技术周期分水岭以及换挡期资本市场历史使命的转向。</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop stop-color="#102f34"/>
+    <stop offset="1" stop-color="#285f63"/>
+  </linearGradient>
+</defs>
+<rect width="1200" height="675" fill="url(#bg)"/>
+<g font-family="system-ui, sans-serif">
+  <text x="72" y="102" fill="#f2f7f4" font-size="42" font-weight="700">日本三十年真相与中国的路口</text>
+  <text x="75" y="152" fill="#b8d2ce" font-size="25">从“海外日本”、技术周期分水岭到 A 股历史使命的转向</text>
+  <text x="1040" y="110" fill="#f2f7f4" font-family="Georgia, serif" font-size="74">15</text>
+
+  <rect x="70" y="238" width="300" height="200" rx="24" fill="#f2e3c8"/>
+  <text x="105" y="305" fill="#173d3e" font-size="33" font-weight="700">分裂的日本</text>
+  <text x="105" y="355" fill="#426b66" font-size="23">本土停滞 ≠ 彻底垮掉</text>
+  <text x="105" y="392" fill="#426b66" font-size="21">海外收息，但错失新周期</text>
+
+  <rect x="450" y="238" width="300" height="200" rx="24" fill="#477f76"/>
+  <text x="485" y="305" fill="#f2f7f4" font-size="33" font-weight="700">中国的筹码</text>
+  <text x="485" y="355" fill="#e1f1eb" font-size="23">没有退路，押注新赛道</text>
+  <text x="485" y="392" fill="#e1f1eb" font-size="21">新能源、AI 与外汇隔板</text>
+
+  <rect x="830" y="238" width="300" height="200" rx="24" fill="#c98c51"/>
+  <text x="865" y="305" fill="#173d3e" font-size="33" font-weight="700">真正的胜负手</text>
+  <text x="865" y="355" fill="#173d3e" font-size="23">新增长流回普通人兜里</text>
+  <text x="865" y="392" fill="#173d3e" font-size="21">股市转向与激活消费</text>
+
+  <g stroke="#efb96f" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M389 338h42m-13-13 13 13-13 13M769 338h42m-13-13 13 13-13 13"/>
+  </g>
+  <text x="75" y="548" fill="#b8d2ce" font-size="25">换挡期能否突围，看新产业增量能否填平旧窟窿，更看老百姓能否参与分配。</text>
+</g>
+</svg>
