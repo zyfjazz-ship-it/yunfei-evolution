@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" width="1200" height="580" role="img" aria-labelledby="title desc">
+  <title id="title">货币池子、资本管制闸门与外汇储备示意图</title>
+  <desc id="desc">左侧是庞大的国内人民币货币池子，中间是控制流出速度的资本管制闸门，右侧是外汇储备缓冲池和持续流入的出口创汇。</desc>
+  <rect width="1200" height="580" fill="#F7F4EE"/>
+  <rect x="20" y="20" width="1160" height="540" rx="10" fill="none" stroke="#E0D9CC" stroke-width="1.5"/>
+
+  <text x="600" y="74" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="24" font-weight="700" fill="#1B365D">汇率防线：池子、闸门与进水口</text>
+
+  <!-- Left Large Basin: Domestic RMB Pool (M2) -->
+  <rect x="86" y="160" width="420" height="270" rx="12" fill="#FDF2F0" stroke="#B84A39" stroke-width="2.5"/>
+  <rect x="88" y="236" width="416" height="192" rx="10" fill="#F4D7D1"/>
+  <path d="M 88 236 Q 192 222 296 236 T 504 236" fill="none" stroke="#B84A39" stroke-width="2.5"/>
+  <text x="296" y="205" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="20" font-weight="700" fill="#B84A39">国内人民币池子（M2）</text>
+  <text x="296" y="316" text-anchor="middle" font-family="Georgia, serif" font-size="40" font-weight="700" fill="#8C3326">359 万亿元</text>
+  <text x="296" y="356" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="15.5" fill="#5C4440">平时安安静静待在池子里</text>
+  <text x="296" y="382" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="15.5" fill="#5C4440">焦虑一起，人人想往外换</text>
+
+  <!-- Middle Valve: Capital Control -->
+  <rect x="506" y="286" width="214" height="52" fill="#EFE7DA" stroke="#8C99A6" stroke-width="2"/>
+  <!-- Sluice Gate -->
+  <rect x="596" y="190" width="34" height="186" rx="6" fill="#1B365D"/>
+  <rect x="580" y="176" width="66" height="20" rx="4" fill="#C88A3B"/>
+  <line x1="613" y1="216" x2="613" y2="352" stroke="#F7F4EE" stroke-width="2.5" stroke-dasharray="8 8"/>
+  <text x="613" y="152" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="18" font-weight="700" fill="#1B365D">资本管制（闸门）</text>
+  <text x="613" y="408" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="15" font-weight="600" fill="#5C6470">给换汇速度踩刹车</text>
+  <!-- Flow arrows -->
+  <path d="M 526 312 H 580 M 568 302 L 580 312 L 568 322" fill="none" stroke="#B84A39" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 646 312 H 700 M 688 302 L 700 312 L 688 322" fill="none" stroke="#3D6B62" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Right Pool: FX Reserves -->
+  <rect x="720" y="220" width="260" height="210" rx="12" fill="#F0F5F4" stroke="#3D6B62" stroke-width="2.5"/>
+  <rect x="722" y="294" width="256" height="134" rx="10" fill="#D4E5E1"/>
+  <path d="M 722 294 Q 786 284 850 294 T 978 294" fill="none" stroke="#3D6B62" stroke-width="2.5"/>
+  <text x="850" y="264" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="19" font-weight="700" fill="#2A4D46">外汇储备（缓冲池）</text>
+  <text x="850" y="352" text-anchor="middle" font-family="Georgia, serif" font-size="30" font-weight="700" fill="#1F403A">3.38 万亿美元</text>
+  <text x="850" y="388" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="14.5" fill="#4A525E">救火与对外结账的家底</text>
+
+  <!-- Right Inflow Pipe: Exports -->
+  <rect x="1008" y="160" width="118" height="106" rx="10" fill="#FBF5EA" stroke="#C88A3B" stroke-width="2"/>
+  <text x="1067" y="200" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="17" font-weight="700" fill="#9A6520">出口创汇</text>
+  <text x="1067" y="228" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="14" fill="#6E5838">工厂卖货</text>
+  <text x="1067" y="248" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="14" fill="#6E5838">持续进水</text>
+  <path d="M 1067 266 V 312 H 988 M 1000 302 L 988 312 L 1000 322" fill="none" stroke="#C88A3B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Bottom takeaway -->
+  <text x="600" y="518" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="15.5" font-weight="600" fill="#5C6470">闸门能挡住第一波踩踏，但真正让池子稳住的，是持续进来的真美元与大家愿意留下的信心</text>
+</svg>

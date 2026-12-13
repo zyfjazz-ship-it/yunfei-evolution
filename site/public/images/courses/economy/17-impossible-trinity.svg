@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" width="1200" height="580" role="img" aria-labelledby="title desc">
+  <title id="title">汇率的不可能三角示意图</title>
+  <desc id="desc">汇率稳定、独立货币政策和资本自由流动三者难以同时完全兼得，各国必须在三边中做出取舍。</desc>
+  <rect width="1200" height="580" fill="#F7F4EE"/>
+  <rect x="20" y="20" width="1160" height="540" rx="10" fill="none" stroke="#E0D9CC" stroke-width="1.5"/>
+
+  <text x="600" y="72" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="24" font-weight="700" fill="#1B365D">不可能三角：三件事，最多选两头</text>
+
+  <!-- Triangle Edges -->
+  <!-- Left Edge: China choice (Highlighted Teal) -->
+  <line x1="600" y1="158" x2="365" y2="438" stroke="#3D6B62" stroke-width="6" stroke-linecap="round"/>
+  <!-- Right Edge: 1992 UK fixed FX + free flow (Red dashed) -->
+  <line x1="600" y1="158" x2="835" y2="438" stroke="#B84A39" stroke-width="4" stroke-dasharray="10 8" stroke-linecap="round"/>
+  <!-- Bottom Edge: Floating FX + free flow (Muted Slate) -->
+  <line x1="365" y1="438" x2="835" y2="438" stroke="#8C99A6" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Vertices -->
+  <!-- Top: Stable FX -->
+  <rect x="490" y="114" width="220" height="56" rx="10" fill="#1B365D"/>
+  <text x="600" y="149" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="19" font-weight="700" fill="#F7F4EE">汇率稳定</text>
+
+  <!-- Bottom Left: Independent Monetary Policy -->
+  <rect x="210" y="410" width="230" height="58" rx="10" fill="#1B365D"/>
+  <text x="325" y="446" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="19" font-weight="700" fill="#F7F4EE">货币政策独立</text>
+
+  <!-- Bottom Right: Free Capital Flow -->
+  <rect x="760" y="410" width="230" height="58" rx="10" fill="#FFFFFF" stroke="#8C99A6" stroke-width="2.5"/>
+  <text x="875" y="446" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="19" font-weight="700" fill="#4A525E">资本自由流动</text>
+
+  <!-- Left Edge Annotation: China -->
+  <rect x="128" y="242" width="290" height="92" rx="10" fill="#F0F5F4" stroke="#3D6B62" stroke-width="2"/>
+  <text x="273" y="274" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="17" font-weight="700" fill="#2A4D46">保汇率稳 + 保国内调利率</text>
+  <text x="273" y="302" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="14.5" fill="#4A525E">必须舍弃完全自由进出</text>
+  <text x="273" y="322" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="14.5" font-weight="600" fill="#3D6B62">→ 靠资本管制守住闸门</text>
+
+  <!-- Right Edge Annotation: 1992 UK -->
+  <rect x="782" y="242" width="296" height="92" rx="10" fill="#FDF2F0" stroke="#B84A39" stroke-width="2"/>
+  <text x="930" y="274" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="17" font-weight="700" fill="#B84A39">1992 英国的死穴</text>
+  <text x="930" y="302" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="14.5" fill="#5C4440">既要死扛英镑，又放开资金进出</text>
+  <text x="930" y="322" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="14.5" font-weight="600" fill="#B84A39">→ 国内救不了，被索罗斯击穿</text>
+
+  <!-- Bottom Edge Annotation -->
+  <text x="600" y="472" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="14.5" fill="#6C7684">若同时要“独立利率 + 资金自由”，就得接受汇率大起大落</text>
+
+  <!-- Center Marker -->
+  <circle cx="600" cy="336" r="46" fill="#FBF5EA" stroke="#C88A3B" stroke-width="2"/>
+  <text x="600" y="332" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="15" font-weight="700" fill="#9A6520">三者难以</text>
+  <text x="600" y="354" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="15" font-weight="700" fill="#9A6520">同时占全</text>
+
+  <!-- Bottom takeaway -->
+  <text x="600" y="528" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="15.5" font-weight="600" fill="#5C6470">人民币实行有管理的浮动汇率：既留闸门，也留弹性，不把死靶子焊死给空头打</text>
+</svg>
