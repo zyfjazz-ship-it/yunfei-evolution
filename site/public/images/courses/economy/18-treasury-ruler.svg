@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="1200" height="540" role="img" aria-labelledby="title desc">
+  <title id="title">机会成本的尺子：无风险国债与好公司估值对比</title>
+  <desc id="desc">以4.5%到5%的无风险美国国债收益率作为估值基准，对比高估值股票的静态回报与增长不确定性。</desc>
+  <rect width="1200" height="540" fill="#F7F4EE"/>
+  <rect x="20" y="20" width="1160" height="500" rx="10" fill="none" stroke="#E0D9CC" stroke-width="1.5"/>
+
+  <text x="600" y="72" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="24" font-weight="700" fill="#1B365D">机会成本的尺子：好公司 + 太贵 ≠ 好投资</text>
+
+  <!-- Left: US Treasury Benchmark -->
+  <rect x="90" y="130" width="440" height="286" rx="12" fill="#F0F5F4" stroke="#3D6B62" stroke-width="2.5"/>
+  <text x="310" y="176" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="20" font-weight="700" fill="#2A4D46">保底尺子：长期美国国债</text>
+  <text x="310" y="256" text-anchor="middle" font-family="Georgia, serif" font-size="52" font-weight="700" fill="#1F403A">~ 4.5% - 5%</text>
+  <text x="310" y="308" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="16" fill="#4A525E">几乎零商业风险，不用操心竞争对手</text>
+  <text x="310" y="338" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="16" fill="#4A525E">躺着收息，还能随时变现等打折机会</text>
+  <rect x="170" y="362" width="280" height="34" rx="17" fill="#D4E5E1"/>
+  <text x="310" y="384" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="14.5" font-weight="700" fill="#1F403A">约等于 20 倍市盈率的无风险资产</text>
+
+  <!-- VS Badge -->
+  <circle cx="600" cy="273" r="34" fill="#1B365D"/>
+  <text x="600" y="282" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="700" fill="#F5DC9F">VS</text>
+
+  <!-- Right: Expensive Great Company -->
+  <rect x="670" y="130" width="440" height="286" rx="12" fill="#FBF5EA" stroke="#C88A3B" stroke-width="2.5"/>
+  <text x="890" y="176" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="20" font-weight="700" fill="#9A6520">涨贵了的好公司（例：30+ 倍市盈率）</text>
+  <text x="890" y="256" text-anchor="middle" font-family="Georgia, serif" font-size="52" font-weight="700" fill="#8C5918">~ 3% + 增长</text>
+  <text x="890" y="308" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="16" fill="#5C4D3C">静态回报率只有约 3%，跑不赢国债</text>
+  <text x="890" y="338" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="16" fill="#5C4D3C">必须赌它十年后继续高增长才能打平</text>
+  <rect x="750" y="362" width="280" height="34" rx="17" fill="#F2E2C4"/>
+  <text x="890" y="384" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="14.5" font-weight="700" fill="#8C5918">性价比下降 → 卖 Call 或换回现金</text>
+
+  <!-- Bottom takeaway -->
+  <text x="600" y="476" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="16" font-weight="600" fill="#5C6470">真正的高明不是死扛到底，而是把思考留在事前，用简单的尺子和“不为清单”把心理难度降到最低</text>
+</svg>

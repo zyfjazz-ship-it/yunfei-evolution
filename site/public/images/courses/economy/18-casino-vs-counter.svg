@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="1200" height="540" role="img" aria-labelledby="title desc">
+  <title id="title">赌桌前与柜台后：情绪税是怎么收的</title>
+  <desc id="desc">对比普通散户在赌桌前为恐惧和贪婪买单，与段永平走到柜台后作为卖方收取保费和订金的差异。</desc>
+  <rect width="1200" height="540" fill="#F7F4EE"/>
+  <rect x="20" y="20" width="1160" height="500" rx="10" fill="none" stroke="#E0D9CC" stroke-width="1.5"/>
+
+  <text x="600" y="72" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="24" font-weight="700" fill="#1B365D">巴菲特说的“赌场”：你在赌桌前，还是在柜台后？</text>
+
+  <!-- Left: Gambler's Table -->
+  <rect x="80" y="122" width="460" height="316" rx="12" fill="#FDF2F0" stroke="#B84A39" stroke-width="2.5"/>
+  <text x="310" y="166" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="21" font-weight="700" fill="#8C3326">赌桌前（为情绪买单）</text>
+  <line x1="120" y1="186" x2="500" y2="186" stroke="#EBC9C2" stroke-width="1.5"/>
+
+  <rect x="114" y="208" width="392" height="86" rx="8" fill="#FFFFFF" stroke="#EBC9C2" stroke-width="1.5"/>
+  <text x="136" y="240" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="17" font-weight="700" fill="#B84A39">怕暴跌 → 买“跌价险”（买 Put）</text>
+  <text x="136" y="270" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="15" fill="#5C4440">越恐慌，保费越贵，为焦虑掏钱</text>
+
+  <rect x="114" y="314" width="392" height="86" rx="8" fill="#FFFFFF" stroke="#EBC9C2" stroke-width="1.5"/>
+  <text x="136" y="346" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="17" font-weight="700" fill="#B84A39">想暴富 → 买“暴涨彩票”（买 Call）</text>
+  <text x="136" y="376" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="15" fill="#5C4440">越上头，订金越贵，到期作废概率高</text>
+
+  <!-- Right: Behind the Counter -->
+  <rect x="660" y="122" width="460" height="316" rx="12" fill="#F0F5F4" stroke="#3D6B62" stroke-width="2.5"/>
+  <text x="890" y="166" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="21" font-weight="700" fill="#2A4D46">柜台后（当保险公司）</text>
+  <line x1="700" y1="186" x2="1080" y2="186" stroke="#C5DDD8" stroke-width="1.5"/>
+
+  <rect x="694" y="208" width="392" height="86" rx="8" fill="#FFFFFF" stroke="#C5DDD8" stroke-width="1.5"/>
+  <text x="716" y="240" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="17" font-weight="700" fill="#2A4D46">卖 Put → 收“恐惧税”</text>
+  <text x="716" y="270" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="15" fill="#4A525E">备足全额现金，跌破就打折买好公司</text>
+
+  <rect x="694" y="314" width="392" height="86" rx="8" fill="#FFFFFF" stroke="#C5DDD8" stroke-width="1.5"/>
+  <text x="716" y="346" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="17" font-weight="700" fill="#2A4D46">卖 Call → 收“贪婪税”</text>
+  <text x="716" y="376" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="15" fill="#4A525E">放弃暴涨上限，换回稳稳的现金流</text>
+
+  <!-- Transfer Arrows -->
+  <path d="M 552 251 H 648 M 636 241 L 648 251 L 636 261" fill="none" stroke="#C88A3B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="600" y="236" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="14" font-weight="700" fill="#9A6520">付保费</text>
+
+  <path d="M 552 357 H 648 M 636 347 L 648 357 L 636 367" fill="none" stroke="#C88A3B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="600" y="342" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="14" font-weight="700" fill="#9A6520">付订金</text>
+
+  <!-- Bottom takeaway -->
+  <text x="600" y="482" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="16" font-weight="600" fill="#5C6470">交易软件靠放大贪婪与恐惧赚换手费；段永平站在人性反面，把别人的情绪成本变成自己的现金流</text>
+</svg>
