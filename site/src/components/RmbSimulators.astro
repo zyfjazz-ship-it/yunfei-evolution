@@ -1,0 +1,90 @@
+<script>
+  const wealth = document.querySelector<HTMLElement>('[data-rmb-simulator="wealth"]');
+  if (wealth) {
+    wealth.innerHTML = `
+      <section class="rmb-sim" aria-labelledby="wealth-title">
+        <h3 id="wealth-title">汇率变了，100 万元能换多少美元？</h3>
+        <p class="rmb-sim-intro">假设持有 100 万元人民币，以 1 美元兑换 7 元人民币作为比较基准。</p>
+        <label for="wealth-rate">1 美元兑换 <strong data-wealth-rate>7.0</strong> 元人民币</label>
+        <input id="wealth-rate" type="range" min="5" max="15" step="0.1" value="7" />
+        <div class="rmb-sim-scale" aria-hidden="true"><span>5 元</span><span>15 元</span></div>
+        <div class="rmb-sim-result" aria-live="polite">
+          <div><span>大约能换</span><strong><span data-wealth-dollars>14.29</span> 万美元</strong></div>
+          <div><span>比基准时</span><strong data-wealth-change>没有变化</strong></div>
+        </div>
+        <p class="rmb-sim-note">只比较按汇率折算的美元金额，忽略手续费与实际换汇限制。</p>
+      </section>`;
+    const input = wealth.querySelector<HTMLInputElement>("#wealth-rate")!;
+    const rate = wealth.querySelector<HTMLElement>("[data-wealth-rate]")!;
+    const dollars = wealth.querySelector<HTMLElement>("[data-wealth-dollars]")!;
+    const change = wealth.querySelector<HTMLElement>("[data-wealth-change]")!;
+    const update = () => {
+      const value = Number(input.value);
+      const percent = (7 / value - 1) * 100;
+      rate.textContent = value.toFixed(1);
+      dollars.textContent = (100 / value).toFixed(2);
+      change.textContent = Math.abs(percent) < 0.05
+        ? "没有变化"
+        : `${percent > 0 ? "多" : "少"} ${Math.abs(percent).toFixed(1)}%`;
+    };
+    input.addEventListener("input", update);
+    update();
+  }
+
+  const reserve = document.querySelector<HTMLElement>('[data-rmb-simulator="reserve"]');
+  if (reserve) {
+    reserve.innerHTML = `
+      <section class="rmb-sim" aria-labelledby="reserve-title">
+        <h3 id="reserve-title">假设一部分人民币要换成美元</h3>
+        <p class="rmb-sim-intro">用人民币 M2 余额 359.06 万亿元作假设基数，按 1 美元兑换 6.7 元人民币，和 3.3841 万亿美元外汇储备比较。</p>
+        <label for="reserve-share">假设换汇比例 <strong data-reserve-share>5.0</strong>%</label>
+        <input id="reserve-share" type="range" min="0" max="15" step="0.5" value="5" />
+        <div class="rmb-sim-scale" aria-hidden="true"><span>0%</span><span>15%</span></div>
+        <div class="rmb-sim-result" aria-live="polite">
+          <div><span>假设换汇需求</span><strong><span data-reserve-demand>2.68</span> 万亿美元</strong></div>
+          <div><span>相当于外汇储备</span><strong><span data-reserve-percent>79.2</span>%</strong></div>
+        </div>
+        <p class="rmb-sim-note">纯粹是比例换算，M2 不是潜在换汇需求，换汇也不一定由外汇储备承担；这不是对实际资金流动或汇率走势的预测。</p>
+      </section>`;
+    const input = reserve.querySelector<HTMLInputElement>("#reserve-share")!;
+    const share = reserve.querySelector<HTMLElement>("[data-reserve-share]")!;
+    const demand = reserve.querySelector<HTMLElement>("[data-reserve-demand]")!;
+    const percent = reserve.querySelector<HTMLElement>("[data-reserve-percent]")!;
+    const update = () => {
+      const value = Number(input.value);
+      const dollars = 359.06 * value / 100 / 6.7;
+      share.textContent = value.toFixed(1);
+      demand.textContent = dollars.toFixed(2);
+      percent.textContent = (dollars / 3.3841 * 100).toFixed(1);
+    };
+    input.addEventListener("input", update);
+    update();
+  }
+</script>
+
+<style is:global>
+  .rmb-sim {
+    margin: 1.8rem 0;
+    border: 1px solid #bdd8d2;
+    border-radius: 16px;
+    padding: clamp(1.1rem, 4vw, 1.8rem);
+    background: #edf6f2;
+    color: #173c37;
+    font-family: system-ui, sans-serif;
+    line-height: 1.6;
+  }
+  .course-prose .rmb-sim h3 { margin: 0 0 .55rem; color: #285f63; font-size: 1.2rem; }
+  .course-prose .rmb-sim p { margin: .4rem 0 1.2rem; }
+  .rmb-sim-intro, .rmb-sim-note { font-size: .9rem; color: #49655f; }
+  .rmb-sim label { display: block; margin-bottom: .65rem; font-weight: 700; }
+  .rmb-sim input[type="range"] { display: block; width: 100%; margin: .5rem 0; accent-color: #285f63; cursor: pointer; }
+  .rmb-sim input[type="range"]:focus-visible { outline: 3px solid #c98c51; outline-offset: 4px; }
+  .rmb-sim-scale { display: flex; justify-content: space-between; color: #49655f; font-size: .78rem; }
+  .rmb-sim-result { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin: 1.25rem 0; }
+  .rmb-sim-result > div { padding: .8rem 1rem; border-radius: 10px; background: #fff; }
+  .rmb-sim-result span { display: block; font-size: .84rem; color: #49655f; }
+  .rmb-sim-result strong { display: block; margin-top: .2rem; color: #285f63; font-size: clamp(1.1rem, 3vw, 1.4rem); }
+  .rmb-sim-result strong span { display: inline; color: inherit; font-size: inherit; }
+  .course-prose .rmb-sim .rmb-sim-note { margin: 0; font-size: .83rem; }
+  @media (max-width: 480px) { .rmb-sim-result { grid-template-columns: 1fr; } }
+</style>
