@@ -4,6 +4,7 @@ description: "从 100 万存款、人民币堰塞湖与不可能三角出发，�
 lang: "zh"
 track: "economy"
 lesson: 17
+publishedAt: "2026-12-13T13:47:00+08:00"
 tags: ["人民币汇率", "外汇储备", "不可能三角", "国家财富"]
 image: "/images/courses/economy/17-rmb-exchange-rate.svg"
 imageAlt: "人民币与美元、出口收入和外汇储备之间的关系示意"

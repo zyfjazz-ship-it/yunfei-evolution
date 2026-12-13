@@ -4,6 +4,7 @@ description: "从段永平操作英伟达的卖 Put 与卖 Call 出发，看懂�
 lang: "zh"
 track: "economy"
 lesson: 18
+publishedAt: "2026-12-13T15:00:00+08:00"
 tags: ["价值投资", "车轮策略", "机会成本", "行为金融"]
 image: "/images/courses/economy/18-duan-yongping-wheel.svg"
 imageAlt: "现金与好公司之间通过卖 Put 和卖 Call 形成车轮循环的示意图"
