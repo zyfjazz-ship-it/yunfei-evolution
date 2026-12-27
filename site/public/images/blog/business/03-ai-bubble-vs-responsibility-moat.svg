@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500" role="img" aria-labelledby="title desc">
+  <title id="title">AI 技术泡沫与实体商业护城河的两本账</title>
+  <desc id="desc">上半部分展示冲进技术迭代与硬件军备竞赛的路径，投入重且易被大厂更新归零；下半部分展示先改造认知、借上游降本红利、下场磨合非标流程并接住责任信任与关系沉淀的护城河路径。</desc>
+  <rect width="1200" height="500" fill="#F7F4EE"/>
+  <rect x="20" y="20" width="1160" height="460" rx="10" fill="none" stroke="#E0D9CC" stroke-width="1.5"/>
+
+  <text x="600" y="66" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="24" font-weight="700" fill="#1B365D">同一场 AI 革命，两种完全相反的账本</text>
+
+  <!-- Row 1: Tech Arms Race -->
+  <text x="64" y="114" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="16" font-weight="700" fill="#8C3326">一、技术军备竞赛：站错牌桌，迭代越快死得越快</text>
+
+  <rect x="64" y="130" width="300" height="104" rx="10" fill="#FBF5EA" stroke="#C88A3B" stroke-width="1.8"/>
+  <text x="214" y="168" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="18" font-weight="700" fill="#8C5918">追技术迭代 · 拼硬件算力</text>
+  <text x="214" y="202" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="14.5" fill="#5C4D3C">前期重投入，浮于技术表面</text>
+
+  <path d="M 378 182 H 426 M 416 174 L 426 182 L 416 190" fill="none" stroke="#8C99A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="440" y="130" width="320" height="104" rx="10" fill="#FDF2F0" stroke="#B84A39" stroke-width="1.8"/>
+  <text x="600" y="168" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="18" font-weight="700" fill="#8C3326">巨头免费更新 · 卖点归零</text>
+  <text x="600" y="202" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="14.5" fill="#5C4440">底层每次升级都在清场</text>
+
+  <path d="M 774 182 H 822 M 812 174 L 822 182 L 812 190" fill="none" stroke="#8C99A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="836" y="130" width="300" height="104" rx="10" fill="#F5F3EE" stroke="#8C99A6" stroke-width="1.8"/>
+  <text x="986" y="168" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="18" font-weight="700" fill="#3B4652">沦为变动泡沫的炮灰</text>
+  <text x="986" y="202" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="14.5" fill="#5C6470">进不了真实分配局</text>
+
+  <!-- Divider -->
+  <line x1="64" y1="266" x2="1136" y2="266" stroke="#D8D0C1" stroke-width="1.5" stroke-dasharray="6 6"/>
+
+  <!-- Row 2: Real-world Business Path -->
+  <text x="64" y="308" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="16" font-weight="700" fill="#2A4D46">二、实体商业路径：借上游降本，用新生产关系接住旧责任</text>
+
+  <rect x="64" y="324" width="220" height="114" rx="10" fill="#F5F3EE" stroke="#8C99A6" stroke-width="1.8"/>
+  <text x="174" y="362" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="18" font-weight="700" fill="#3B4652">1. 先改认知与大脑</text>
+  <text x="174" y="396" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="14.5" fill="#5C6470">看透成本与商业本质</text>
+
+  <path d="M 296 381 H 330 M 322 373 L 330 381 L 322 389" fill="none" stroke="#3D6B62" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="342" y="324" width="224" height="114" rx="10" fill="#F0F5F4" stroke="#3D6B62" stroke-width="1.8"/>
+  <text x="454" y="362" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="18" font-weight="700" fill="#1F403A">2. 吃上游降本红利</text>
+  <text x="454" y="396" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="14.5" fill="#4A525E">上游越卷，水电越便宜</text>
+
+  <path d="M 578 381 H 612 M 604 373 L 612 381 L 604 389" fill="none" stroke="#3D6B62" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="624" y="324" width="244" height="114" rx="10" fill="#F0F5F4" stroke="#3D6B62" stroke-width="1.8"/>
+  <text x="746" y="362" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="18" font-weight="700" fill="#1F403A">3. 进入真实关系扛责</text>
+  <text x="746" y="396" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="14.5" fill="#4A525E">磨合非标 · 替代旧生产关系</text>
+
+  <path d="M 880 381 H 914 M 906 373 L 914 381 L 906 389" fill="none" stroke="#1B365D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="926" y="324" width="210" height="114" rx="10" fill="#1B365D"/>
+  <text x="1031" y="362" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="18" font-weight="700" fill="#F5DC9F">AI 时代护城河</text>
+  <text x="1031" y="396" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif" font-size="14" fill="#D4E2F0">责任 · 信任 · 关系沉淀</text>
+</svg>
