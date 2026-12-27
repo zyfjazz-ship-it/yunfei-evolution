@@ -1,0 +1,1841 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>菜市场新鲜直配 · 微信点菜演示版</title>
+  <style>
+    :root {
+      --primary: #16a34a;
+      --primary-dark: #15803d;
+      --primary-light: #dcfce7;
+      --accent: #f97316;
+      --accent-light: #ffedd5;
+      --bg: #f4f6f2;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --danger: #ef4444;
+      --wechat: #07c160;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: #e9ece6;
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .app-shell {
+      max-width: 450px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: var(--bg);
+      position: relative;
+      padding-bottom: 92px;
+      box-shadow: 0 0 32px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Demo notice banner */
+    .demo-banner {
+      background: #fef9c3;
+      color: #854d0e;
+      font-size: 12px;
+      text-align: center;
+      padding: 6px 12px;
+      border-bottom: 1px solid #fde047;
+    }
+
+    /* Role Switcher */
+    .role-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+    }
+
+    .role-btn {
+      flex: 1;
+      border: 1.5px solid var(--border);
+      background: #f9fafb;
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .role-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(22, 163, 74, 0.25);
+    }
+
+    .badge {
+      background: var(--danger);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .role-btn.active .badge {
+      background: #fff;
+      color: var(--danger);
+    }
+
+    /* Store Header */
+    .store-header {
+      background: linear-gradient(135deg, #15803d 0%, #16a34a 65%, #22c55e 100%);
+      color: #fff;
+      padding: 18px 16px 20px;
+    }
+
+    .store-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .store-name {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .store-tag {
+      display: inline-block;
+      margin-top: 5px;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+
+    .store-meta {
+      margin-top: 10px;
+      font-size: 12.5px;
+      opacity: 0.94;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+    }
+
+    /* Search */
+    .search-wrap {
+      padding: 12px 14px 6px;
+    }
+
+    .search-input {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 14px;
+      outline: none;
+      color: var(--text);
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+
+    /* Section Title */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px 8px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Recipe Horizontal Scroll */
+    .recipe-row {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 2px 14px 8px;
+      scrollbar-width: none;
+    }
+
+    .recipe-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .recipe-card {
+      flex: 0 0 154px;
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 11px;
+      border: 1px solid #eceee9;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    .recipe-card:active {
+      transform: scale(0.98);
+    }
+
+    .recipe-emoji {
+      font-size: 28px;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .recipe-name {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .recipe-ing {
+      font-size: 11.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 8px;
+    }
+
+    .recipe-cta {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    /* Category Pills */
+    .cat-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 8px 14px 10px;
+      scrollbar-width: none;
+    }
+
+    .cat-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-pill {
+      flex: 0 0 auto;
+      border: none;
+      background: #fff;
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+    }
+
+    .cat-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Product Album Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      padding: 0 14px 16px;
+    }
+
+    .product-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid #eceee9;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .product-card.sold-out {
+      opacity: 0.62;
+    }
+
+    .product-thumb {
+      height: 108px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 52px;
+      position: relative;
+    }
+
+    .product-tag {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--primary-dark);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .sold-out-mask {
+      position: absolute;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.45);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 1px;
+    }
+
+    .product-body {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-name {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .product-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      flex: 1;
+    }
+
+    .product-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .price-wrap {
+      color: #dc2626;
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .price-unit {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .qty-ctrl {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      font-size: 18px;
+      line-height: 1;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qty-btn.plus {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .qty-btn.minus {
+      background: #f3f4f6;
+      color: var(--text);
+      border: 1px solid #d1d5db;
+    }
+
+    .qty-btn:disabled {
+      background: #d1d5db;
+      color: #fff;
+      cursor: not-allowed;
+    }
+
+    .qty-num {
+      min-width: 16px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* Bottom Floating Cart */
+    .cart-bar {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 426px;
+      background: #1f2937;
+      color: #fff;
+      border-radius: 999px;
+      padding: 8px 8px 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      z-index: 40;
+    }
+
+    .cart-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .cart-icon-wrap {
+      position: relative;
+      font-size: 24px;
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -5px;
+      right: -8px;
+      background: var(--danger);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+    }
+
+    .cart-total {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .cart-tip {
+      font-size: 11px;
+      color: #d1d5db;
+    }
+
+    .checkout-btn {
+      background: var(--wechat);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 20px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .checkout-btn:disabled {
+      background: #4b5563;
+      color: #9ca3af;
+      cursor: not-allowed;
+    }
+
+    /* Modal / Drawer */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 60;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 450px;
+      max-height: 88vh;
+      background: #fff;
+      border-radius: 20px 20px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: slideUp 0.18s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0.7; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .sheet-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .close-btn {
+      border: none;
+      background: #f3f4f6;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .sheet-body {
+      padding: 14px 16px 20px;
+      overflow-y: auto;
+    }
+
+    /* Form Controls */
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: #374151;
+    }
+
+    .form-control {
+      width: 100%;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+    }
+
+    .quick-notes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .quick-chip {
+      border: 1px solid var(--border);
+      background: #f9fafb;
+      color: #4b5563;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--wechat);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 15.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      background: #f3f4f6;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Cart items inside sheet */
+    .cart-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid #f3f4f6;
+      gap: 10px;
+    }
+
+    .summary-box {
+      background: #f9fafb;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .summary-line.total {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #d1d5db;
+      font-size: 16px;
+      font-weight: 800;
+      color: #dc2626;
+      margin-bottom: 0;
+    }
+
+    /* Payment QR Modal */
+    .qr-card {
+      background: #07c160;
+      border-radius: 16px;
+      padding: 16px;
+      color: #fff;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .qr-inner {
+      background: #fff;
+      color: var(--text);
+      border-radius: 12px;
+      padding: 16px 12px;
+      margin-top: 10px;
+    }
+
+    .qr-amount {
+      font-size: 30px;
+      font-weight: 800;
+      color: #dc2626;
+      margin: 4px 0 8px;
+    }
+
+    .qr-svg-wrap {
+      width: 176px;
+      height: 176px;
+      margin: 0 auto 10px;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 8px;
+      background: #fff;
+    }
+
+    /* Vendor Admin Panel */
+    .admin-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 12px 14px;
+    }
+
+    .stat-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 12px 8px;
+      text-align: center;
+      border: 1px solid #eceee9;
+    }
+
+    .stat-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .stat-label {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      padding: 0 14px 10px;
+    }
+
+    .admin-tab {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 9px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .admin-tab.active {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border-color: var(--primary);
+    }
+
+    .order-card {
+      background: #fff;
+      border-radius: var(--radius);
+      margin: 0 14px 12px;
+      padding: 14px;
+      border: 1px solid #eceee9;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    .order-card.is-new {
+      border-left: 4px solid var(--danger);
+    }
+
+    .order-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .order-id {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .status-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .status-pending { background: #fee2e2; color: #b91c1c; }
+    .status-delivering { background: #fef3c7; color: #b45309; }
+    .status-done { background: #dcfce7; color: #15803d; }
+
+    .order-info {
+      font-size: 13.5px;
+      margin-bottom: 8px;
+      background: #f9fafb;
+      padding: 9px 10px;
+      border-radius: 10px;
+    }
+
+    .order-items {
+      font-size: 13.5px;
+      margin-bottom: 10px;
+      color: #374151;
+    }
+
+    .order-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid #f3f4f6;
+    }
+
+    .mini-btn {
+      border: none;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mini-btn.green { background: var(--primary); color: #fff; }
+    .mini-btn.orange { background: var(--accent); color: #fff; }
+    .mini-btn.gray { background: #f3f4f6; color: #374151; }
+    .mini-btn.red { background: #fee2e2; color: #b91c1c; }
+
+    .manage-item {
+      background: #fff;
+      margin: 0 14px 8px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid #eceee9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .manage-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .manage-emoji {
+      font-size: 28px;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background: rgba(17, 24, 39, 0.92);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="demo-banner">
+      演示版 · 店名、菜品照片、价格、收款码均可按大哥实际菜摊替换
+    </div>
+
+    <!-- Top Switcher: Customer vs Vendor -->
+    <div class="role-bar">
+      <button id="btnCustomerView" class="role-btn active" onclick="switchRole('customer')">
+        🥬 顾客点菜
+      </button>
+      <button id="btnAdminView" class="role-btn" onclick="switchRole('admin')">
+        📋 老板看单/改价 <span id="pendingBadge" class="badge">1</span>
+      </button>
+    </div>
+
+    <!-- ==================== CUSTOMER VIEW ==================== -->
+    <div id="customerView">
+      <div class="store-header">
+        <div class="store-top">
+          <div>
+            <h1 class="store-name">菜市场精品鲜蔬 · 每日直配</h1>
+            <span class="store-tag">常规鲜菜 + 南方精品菜 · 邻里送货上门</span>
+          </div>
+        </div>
+        <div class="store-meta">
+          <span>🚚 满 20 元免配送费（不满收 3 元）</span>
+          <span>⏰ 配送时段：08:00 - 19:30</span>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <input id="searchInput" class="search-input" type="text" placeholder="🔍 搜菜名，比如：菜心、豌豆尖、冬笋、番茄..." oninput="renderProducts()" />
+      </div>
+
+      <!-- Recipe Section -->
+      <div class="section-head">
+        <h2 class="section-title">🍳 今晚吃啥？看菜谱一键配菜</h2>
+        <span class="section-sub">点开看做法</span>
+      </div>
+      <div id="recipeRow" class="recipe-row"></div>
+
+      <!-- Categories -->
+      <div class="section-head" style="padding-bottom: 2px;">
+        <h2 class="section-title">🧺 今日鲜菜相册</h2>
+        <span class="section-sub" id="productCountText">共 22 种</span>
+      </div>
+      <div id="catRow" class="cat-row"></div>
+
+      <!-- Product Grid -->
+      <div id="productGrid" class="product-grid"></div>
+
+      <!-- Bottom Cart Bar -->
+      <div class="cart-bar">
+        <div class="cart-left" onclick="openCartSheet()">
+          <div class="cart-icon-wrap">
+            🛒
+            <span id="cartCount" class="cart-count hidden">0</span>
+          </div>
+          <div>
+            <div id="cartTotal" class="cart-total">¥0.00</div>
+            <div id="cartTip" class="cart-tip">满 20 元免费送到家</div>
+          </div>
+        </div>
+        <button id="goCheckoutBtn" class="checkout-btn" disabled onclick="openCheckoutSheet()">
+          去结账
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== ADMIN VIEW ==================== -->
+    <div id="adminView" class="hidden">
+      <div class="admin-stats">
+        <div class="stat-card">
+          <div id="statOrders" class="stat-val">0</div>
+          <div class="stat-label">今日订单</div>
+        </div>
+        <div class="stat-card">
+          <div id="statRevenue" class="stat-val">¥0</div>
+          <div class="stat-label">今日预估收款</div>
+        </div>
+        <div class="stat-card">
+          <div id="statOnSale" class="stat-val">0</div>
+          <div class="stat-label">在售菜品</div>
+        </div>
+      </div>
+
+      <div class="admin-tabs">
+        <button id="tabOrders" class="admin-tab active" onclick="switchAdminTab('orders')">📦 订单列表</button>
+        <button id="tabManage" class="admin-tab" onclick="switchAdminTab('manage')">✏️ 改菜价 / 上下架</button>
+      </div>
+
+      <div id="adminOrdersPane"></div>
+
+      <div id="adminManagePane" class="hidden">
+        <div style="padding: 0 14px 10px;">
+          <button class="btn-primary" style="background: var(--primary); padding: 10px;" onclick="openAddProductSheet()">
+            + 快速上架一种新菜
+          </button>
+        </div>
+        <div id="manageList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== RECIPE DETAIL SHEET ==================== -->
+  <div id="recipeModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'recipeModal')">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3 id="recipeModalTitle" class="sheet-title">菜谱详情</h3>
+        <button class="close-btn" onclick="closeModal('recipeModal')">×</button>
+      </div>
+      <div id="recipeModalBody" class="sheet-body"></div>
+    </div>
+  </div>
+
+  <!-- ==================== CART SHEET ==================== -->
+  <div id="cartModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'cartModal')">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3 class="sheet-title">已选菜篮子</h3>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <button class="mini-btn gray" onclick="clearCart()">清空</button>
+          <button class="close-btn" onclick="closeModal('cartModal')">×</button>
+        </div>
+      </div>
+      <div id="cartModalBody" class="sheet-body"></div>
+    </div>
+  </div>
+
+  <!-- ==================== CHECKOUT SHEET ==================== -->
+  <div id="checkoutModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'checkoutModal')">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3 class="sheet-title">确认订单与配送地址</h3>
+        <button class="close-btn" onclick="closeModal('checkoutModal')">×</button>
+      </div>
+      <div class="sheet-body">
+        <div id="checkoutSummary" class="summary-box"></div>
+
+        <div class="form-group">
+          <label class="form-label">收菜人称呼 *</label>
+          <input id="inputName" class="form-control" type="text" placeholder="例如：李阿姨 / 王先生" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">联系电话 *</label>
+          <input id="inputPhone" class="form-control" type="tel" placeholder="方便送菜前电话联系" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">收菜地址（小区 + 楼栋门牌）*</label>
+          <input id="inputAddress" class="form-control" type="text" placeholder="例如：阳光花园 3号楼 2单元 501" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">期望送达时间</label>
+          <select id="inputTime" class="form-control">
+            <option value="尽快送达（约30-60分钟）">尽快送达（约 30-60 分钟）</option>
+            <option value="今天下午 16:00 - 18:00">今天下午 16:00 - 18:00</option>
+            <option value="明天上午 08:30 - 10:30">明天上午 08:30 - 10:30</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">给老板留言（选填）</label>
+          <input id="inputNote" class="form-control" type="text" placeholder="比如：番茄挑硬点的、放门口就行" />
+          <div class="quick-notes">
+            <button type="button" class="quick-chip" onclick="appendNote('多送两根葱')">+ 多送两根葱</button>
+            <button type="button" class="quick-chip" onclick="appendNote('菜挑嫩一点')">+ 菜挑嫩一点</button>
+            <button type="button" class="quick-chip" onclick="appendNote('放门口挂把手上就行')">+ 放门口就行</button>
+          </div>
+        </div>
+
+        <button class="btn-primary" onclick="submitOrder()">提交订单，去扫码付款</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAYMENT QR SHEET ==================== -->
+  <div id="payModal" class="modal-backdrop">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3 class="sheet-title">✅ 订单已提交，请扫码付款</h3>
+        <button class="close-btn" onclick="finishPaymentFlow()">×</button>
+      </div>
+      <div class="sheet-body">
+        <div class="qr-card">
+          <div style="font-size:15px; font-weight:700;">微信商家收款码</div>
+          <div style="font-size:12px; opacity:0.9; margin-top:2px;">长按识别二维码完成付款 · 0 手续费</div>
+          <div class="qr-inner">
+            <div style="font-size:12.5px; color:#6b7280;">订单号：<span id="payOrderId"></span></div>
+            <div id="payAmount" class="qr-amount">¥0.00</div>
+            <div class="qr-svg-wrap">
+              <!-- Demo Vector QR Placeholder -->
+              <svg viewBox="0 0 100 100" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <rect width="100" height="100" fill="#ffffff"/>
+                <rect x="6" y="6" width="24" height="24" fill="none" stroke="#111827" stroke-width="5"/>
+                <rect x="13" y="13" width="10" height="10" fill="#111827"/>
+                <rect x="70" y="6" width="24" height="24" fill="none" stroke="#111827" stroke-width="5"/>
+                <rect x="77" y="13" width="10" height="10" fill="#111827"/>
+                <rect x="6" y="70" width="24" height="24" fill="none" stroke="#111827" stroke-width="5"/>
+                <rect x="13" y="77" width="10" height="10" fill="#111827"/>
+                <rect x="38" y="8" width="6" height="6" fill="#111827"/>
+                <rect x="50" y="8" width="10" height="6" fill="#111827"/>
+                <rect x="38" y="20" width="12" height="6" fill="#111827"/>
+                <rect x="56" y="20" width="6" height="12" fill="#111827"/>
+                <rect x="8" y="38" width="12" height="6" fill="#111827"/>
+                <rect x="26" y="38" width="6" height="14" fill="#111827"/>
+                <rect x="38" y="38" width="24" height="24" rx="4" fill="#07c160"/>
+                <text x="50" y="54" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">收款</text>
+                <rect x="68" y="38" width="10" height="6" fill="#111827"/>
+                <rect x="84" y="38" width="10" height="12" fill="#111827"/>
+                <rect x="68" y="50" width="12" height="10" fill="#111827"/>
+                <rect x="8" y="52" width="10" height="10" fill="#111827"/>
+                <rect x="38" y="68" width="8" height="8" fill="#111827"/>
+                <rect x="52" y="68" width="12" height="6" fill="#111827"/>
+                <rect x="70" y="68" width="8" height="14" fill="#111827"/>
+                <rect x="84" y="68" width="10" height="8" fill="#111827"/>
+                <rect x="38" y="82" width="18" height="10" fill="#111827"/>
+                <rect x="62" y="86" width="14" height="6" fill="#111827"/>
+                <rect x="82" y="82" width="12" height="10" fill="#111827"/>
+              </svg>
+            </div>
+            <div style="font-size:12px; color:#b45309; background:#fef3c7; padding:6px 8px; border-radius:8px;">
+              演示占位码：正式版直接换上大哥的真实微信收款码图片
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-secondary" style="margin-bottom:10px;" onclick="copyLatestOrder()">
+          📋 一键复制订单发给老板微信（备用）
+        </button>
+        <button class="btn-primary" onclick="finishPaymentFlow()">
+          我已付款，去【老板看单】看看效果 →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ADD PRODUCT SHEET ==================== -->
+  <div id="addProductModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'addProductModal')">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3 class="sheet-title">快速上架新菜</h3>
+        <button class="close-btn" onclick="closeModal('addProductModal')">×</button>
+      </div>
+      <div class="sheet-body">
+        <div class="form-group">
+          <label class="form-label">菜名 *</label>
+          <input id="newProdName" class="form-control" type="text" placeholder="例如：本地空心菜" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">价格（元）*</label>
+          <input id="newProdPrice" class="form-control" type="number" step="0.5" placeholder="例如：4.5" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">份量单位</label>
+          <input id="newProdUnit" class="form-control" type="text" value="份（约1斤）" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">分类</label>
+          <select id="newProdCat" class="form-control">
+            <option value="南方精品菜">南方精品菜</option>
+            <option value="严选叶菜">严选叶菜</option>
+            <option value="茄果瓜豆">茄果瓜豆</option>
+            <option value="根茎菌菇">根茎菌菇</option>
+            <option value="蛋类配菜">蛋类配菜</option>
+          </select>
+        </div>
+        <button class="btn-primary" style="background: var(--primary);" onclick="addNewProduct()">确认上架</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const FREE_DELIVERY_THRESHOLD = 20;
+    const DELIVERY_FEE = 3;
+
+    const DEFAULT_PRODUCTS = [
+      // 南方精品菜
+      { id: 'caixin', name: '广东精品嫩菜心', cat: '南方精品菜', price: 7.5, unit: '把', desc: '脆甜无渣·白灼清炒一绝', emoji: '🥬', bg: '#dcfce7', tag: '南方精品', soldOut: false },
+      { id: 'wandoujian', name: '云南鲜嫩豌豆尖', cat: '南方精品菜', price: 9.0, unit: '半斤', desc: '只掐嫩顶芽·清汤涮锅必点', emoji: '🌱', bg: '#d1fae5', tag: '空运鲜到', soldOut: false },
+      { id: 'hongcaitai', name: '正宗红菜薹', cat: '南方精品菜', price: 8.5, unit: '把', desc: '霜打清甜·配腊肉绝佳', emoji: '🌿', bg: '#f3e8ff', tag: '应季推荐', soldOut: false },
+      { id: 'dongsun', name: '浙江鲜挖冬笋', cat: '南方精品菜', price: 18.0, unit: '斤', desc: '鲜嫩脆爽·油焖炖汤鲜掉眉', emoji: '🎋', bg: '#fef3c7', tag: '精品尖货', soldOut: false },
+      { id: 'jielan', name: '广东白花芥兰', cat: '南方精品菜', price: 7.0, unit: '把', desc: '梗脆叶嫩·白灼蚝油超好吃', emoji: '🥦', bg: '#dcfce7', tag: '南方精品', soldOut: false },
+      { id: 'sigua', name: '南方水嫩丝瓜', cat: '南方精品菜', price: 6.0, unit: '斤', desc: '清甜软糯·炒蛋煮汤不发黑', emoji: '🥒', bg: '#ecfccb', tag: '鲜嫩', soldOut: false },
+      { id: 'xiancai', name: '南方红苋菜', cat: '南方精品菜', price: 5.5, unit: '把', desc: '蒜蓉爆炒·汤汁红亮下饭', emoji: '🍃', bg: '#ffe4e6', tag: '南方精品', soldOut: false },
+      { id: 'jiaobai', name: '江南鲜嫩茭白', cat: '南方精品菜', price: 7.5, unit: '斤', desc: '白嫩清甜·油焖炒肉丝都香', emoji: '🌾', bg: '#fef9c3', tag: '江南时鲜', soldOut: false },
+      { id: 'baihe', name: '现剥鲜百合', cat: '南方精品菜', price: 12.0, unit: '盒', desc: '脆甜清润·清炒西芹煲汤', emoji: '🪷', bg: '#fdf2f8', tag: '精品', soldOut: false },
+      { id: 'lianou', name: '洪湖粉嫩莲藕', cat: '南方精品菜', price: 6.5, unit: '斤', desc: '粉糯拉丝·炖排骨汤绝配', emoji: '🥔', bg: '#ffedd5', tag: '粉藕', soldOut: false },
+
+      // 精品常规菜
+      { id: 'tomato', name: '精品沙瓤西红柿', cat: '茄果瓜豆', price: 5.5, unit: '斤', desc: '自然熟透·酸甜起沙', emoji: '🍅', bg: '#fee2e2', tag: '热卖', soldOut: false },
+      { id: 'egg', name: '散养农家土鸡蛋', cat: '蛋类配菜', price: 12.0, unit: '10枚', desc: '蛋黄橙红·今早刚到', emoji: '🥚', bg: '#fef3c7', tag: '招牌', soldOut: false },
+      { id: 'potato', name: '黄心小土豆', cat: '根茎菌菇', price: 3.5, unit: '斤', desc: '脆甜绵密·炒丝炖肉都好', emoji: '🥔', bg: '#fef9c3', tag: '常备', soldOut: false },
+      { id: 'pepper', name: '薄皮青螺丝椒', cat: '茄果瓜豆', price: 5.0, unit: '斤', desc: '香辣脆爽·虎皮青椒绝配', emoji: '🫑', bg: '#dcfce7', tag: '', soldOut: false },
+      { id: 'youmai', name: '精品嫩叶油麦菜', cat: '严选叶菜', price: 4.0, unit: '把', desc: '早市现摘·脆嫩无老梗', emoji: '🥬', bg: '#dcfce7', tag: '新鲜', soldOut: false },
+      { id: 'wawacai', name: '精品甜嫩娃娃菜', cat: '严选叶菜', price: 4.5, unit: '袋(3棵)', desc: '清甜嫩脆·上汤清炒都赞', emoji: '🥬', bg: '#ecfccb', tag: '热卖', soldOut: false },
+      { id: 'eggplant', name: '紫皮嫩长茄子', cat: '茄果瓜豆', price: 4.5, unit: '斤', desc: '皮薄肉嫩·红烧地三鲜绝配', emoji: '🍆', bg: '#f3e8ff', tag: '', soldOut: false },
+      { id: 'broccoli', name: '新鲜西兰花', cat: '严选叶菜', price: 6.0, unit: '颗', desc: '花球紧实·清炒白灼', emoji: '🥦', bg: '#d1fae5', tag: '', soldOut: false },
+      { id: 'mushroom', name: '鲜肉厚香菇', cat: '根茎菌菇', price: 8.0, unit: '半斤', desc: '肉厚鲜香·炒青菜炖汤', emoji: '🍄', bg: '#ffedd5', tag: '', soldOut: false },
+      { id: 'cucumber', name: '顶花带刺嫩黄瓜', cat: '茄果瓜豆', price: 4.0, unit: '斤', desc: '拍黄瓜清脆爽口', emoji: '🥒', bg: '#dcfce7', tag: '现摘', soldOut: false },
+      { id: 'carrot', name: '甜脆胡萝卜', cat: '根茎菌菇', price: 3.5, unit: '斤', desc: '煲汤炒肉营养好', emoji: '🥕', bg: '#ffedd5', tag: '', soldOut: false },
+      { id: 'scallion', name: '葱姜蒜炒菜小料包', cat: '蛋类配菜', price: 3.0, unit: '份', desc: '香葱+老姜+紫皮蒜一次配齐', emoji: '🧄', bg: '#f3f4f6', tag: '省心', soldOut: false }
+    ];
+
+    const RECIPES = [
+      {
+        id: 'r0',
+        name: '粤式白灼菜心',
+        emoji: '🥬',
+        time: '5分钟快手菜',
+        ingredients: ['caixin', 'scallion'],
+        steps: [
+          '菜心洗净，烧一锅开水加几滴食用油和少许盐，下菜心焯烫 40 秒捞出摆盘。',
+          '葱丝、蒜末铺在菜心上，淋一勺热油激出香味。',
+          '顺着盘边淋 2 勺蒸鱼豉油，脆甜爽口直接上桌。'
+        ]
+      },
+      {
+        id: 'r6',
+        name: '清鲜上汤豌豆尖',
+        emoji: '🌱',
+        time: '8分钟南方鲜菜',
+        ingredients: ['wandoujian', 'egg', 'scallion'],
+        steps: [
+          '蒜瓣煎微黄，加清水煮开，淋入少许蛋液做成奶白鲜汤。',
+          '汤滚后下鲜嫩豌豆尖，轻轻按压烫 15 秒立刻关火。',
+          '加少许盐和白胡椒粉提鲜，嫩得能喝光整碗汤。'
+        ]
+      },
+      {
+        id: 'r7',
+        name: '油焖鲜冬笋',
+        emoji: '🎋',
+        time: '15分钟精品硬菜',
+        ingredients: ['dongsun', 'scallion'],
+        steps: [
+          '冬笋剥壳切滚刀块，冷水下锅加少许盐焯水 3 分钟去涩味。',
+          '热油下笋块煸炒至边缘微黄，加生抽、老抽、少许冰糖和半碗清水。',
+          '中小火焖 6 分钟大火收汁，撒葱花出锅，鲜香脆嫩。'
+        ]
+      },
+      {
+        id: 'r1',
+        name: '国民番茄炒蛋',
+        emoji: '🍅',
+        time: '10分钟快手菜',
+        ingredients: ['tomato', 'egg', 'scallion'],
+        steps: [
+          '西红柿切块，鸡蛋打散加一点点盐搅匀。',
+          '热油先炒散鸡蛋盛出，再下西红柿炒出沙瓤汤汁。',
+          '倒回鸡蛋翻炒均匀，撒一点葱花即可出锅。'
+        ]
+      },
+      {
+        id: 'r2',
+        name: '酸辣脆土豆丝',
+        emoji: '🥔',
+        time: '10分钟下饭菜',
+        ingredients: ['potato', 'pepper', 'scallion'],
+        steps: [
+          '土豆切细丝，清水淘洗两遍去淀粉，螺丝椒切丝。',
+          '蒜片爆香，大火下土豆丝和青椒丝快炒 2 分钟。',
+          '沿着锅边淋一勺陈醋、加适量盐翻匀出锅。'
+        ]
+      },
+      {
+        id: 'r3',
+        name: '粉藕胡萝卜炖汤（素配）',
+        emoji: '🍲',
+        time: '35分钟暖身汤',
+        ingredients: ['lianou', 'carrot', 'scallion'],
+        steps: [
+          '洪湖粉藕、胡萝卜切滚刀块，和焯好水的排骨或鸡块一起入锅。',
+          '放两片老姜、葱结，加足量清水大火烧开转小火慢炖 30 分钟。',
+          '出锅前加盐调味，莲藕粉糯拉丝、汤色清甜。'
+        ]
+      }
+    ];
+
+    const DEFAULT_ORDERS = [
+      {
+        id: 'CS2026122701',
+        time: '今天 09:18',
+        name: '陈阿姨（示例订单）',
+        phone: '138****6621',
+        address: '碧水湾小区 2栋 1单元 302',
+        deliveryTime: '尽快送达（约30-60分钟）',
+        note: '菜心挑嫩一点的，西红柿挑硬点的，谢谢',
+        items: [
+          { name: '广东精品嫩菜心', price: 7.5, qty: 1, unit: '把' },
+          { name: '云南鲜嫩豌豆尖', price: 9.0, qty: 1, unit: '半斤' },
+          { name: '精品沙瓤西红柿', price: 5.5, qty: 2, unit: '斤' }
+        ],
+        subtotal: 27.5,
+        deliveryFee: 0,
+        total: 27.5,
+        status: 'pending'
+      }
+    ];
+
+    const CATEGORIES = ['全部', '南方精品菜', '严选叶菜', '茄果瓜豆', '根茎菌菇', '蛋类配菜'];
+
+    const safeStorage = {
+      get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+      set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+      remove(k) { try { localStorage.removeItem(k); } catch (e) {} }
+    };
+
+    const DATA_VERSION = 'v2_boutique';
+    if (safeStorage.get('veggie_demo_ver') !== DATA_VERSION) {
+      safeStorage.remove('veggie_demo_products');
+      safeStorage.remove('veggie_demo_orders');
+      safeStorage.set('veggie_demo_ver', DATA_VERSION);
+    }
+
+    let products = JSON.parse(safeStorage.get('veggie_demo_products') || 'null') || DEFAULT_PRODUCTS;
+    let orders = JSON.parse(safeStorage.get('veggie_demo_orders') || 'null') || DEFAULT_ORDERS;
+    let cart = {};
+    let currentCat = '全部';
+    let currentRole = 'customer';
+    let currentAdminTab = 'orders';
+    let latestOrder = null;
+
+    function saveState() {
+      safeStorage.set('veggie_demo_products', JSON.stringify(products));
+      safeStorage.set('veggie_demo_orders', JSON.stringify(orders));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2100);
+    }
+
+    function switchRole(role) {
+      currentRole = role;
+      document.getElementById('customerView').classList.toggle('hidden', role !== 'customer');
+      document.getElementById('adminView').classList.toggle('hidden', role !== 'admin');
+      document.getElementById('btnCustomerView').classList.toggle('active', role === 'customer');
+      document.getElementById('btnAdminView').classList.toggle('active', role === 'admin');
+      if (role === 'admin') {
+        renderAdmin();
+      } else {
+        renderProducts();
+        updateCartBar();
+      }
+    }
+
+    function switchAdminTab(tab) {
+      currentAdminTab = tab;
+      document.getElementById('tabOrders').classList.toggle('active', tab === 'orders');
+      document.getElementById('tabManage').classList.toggle('active', tab === 'manage');
+      document.getElementById('adminOrdersPane').classList.toggle('hidden', tab !== 'orders');
+      document.getElementById('adminManagePane').classList.toggle('hidden', tab !== 'manage');
+      renderAdmin();
+    }
+
+    function renderRecipes() {
+      const row = document.getElementById('recipeRow');
+      row.innerHTML = RECIPES.map(r => {
+        const names = r.ingredients.map(id => {
+          const p = products.find(x => x.id === id);
+          return p ? p.name.replace(/（.*）/, '') : '';
+        }).filter(Boolean).join(' + ');
+        return `
+          <div class="recipe-card" onclick="openRecipeModal('${r.id}')">
+            <div class="recipe-emoji">${r.emoji}</div>
+            <div class="recipe-name">${r.name}</div>
+            <div class="recipe-ing">${names}</div>
+            <span class="recipe-cta">一键配菜 ›</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openRecipeModal(recipeId) {
+      const r = RECIPES.find(x => x.id === recipeId);
+      if (!r) return;
+      document.getElementById('recipeModalTitle').textContent = `${r.emoji} ${r.name}（${r.time}）`;
+      const ingHtml = r.ingredients.map(id => {
+        const p = products.find(x => x.id === id);
+        if (!p) return '';
+        return `
+          <div class="cart-item-row">
+            <div>
+              <span style="font-size:18px; margin-right:6px;">${p.emoji}</span>
+              <strong>${p.name}</strong>
+              <span style="font-size:12px; color:#6b7280;"> ¥${p.price.toFixed(1)}/${p.unit}</span>
+            </div>
+            <span style="font-size:12px; font-weight:700; color:${p.soldOut ? '#ef4444' : '#16a34a'};">
+              ${p.soldOut ? '今日售罄' : '有现货'}
+            </span>
+          </div>
+        `;
+      }).join('');
+
+      const stepsHtml = r.steps.map((s, i) => `<div style="margin-bottom:6px; font-size:13.5px; color:#374151;"><strong>${i + 1}.</strong> ${s}</div>`).join('');
+
+      document.getElementById('recipeModalBody').innerHTML = `
+        <div style="margin-bottom:14px;">
+          <div style="font-size:13.5px; font-weight:700; margin-bottom:6px;">🥬 这道菜需要的食材（摊位现配）：</div>
+          ${ingHtml}
+        </div>
+        <div style="background:#f9fafb; padding:12px; border-radius:12px; margin-bottom:16px;">
+          <div style="font-size:13.5px; font-weight:700; margin-bottom:6px;">👨‍🍳 极简做法：</div>
+          ${stepsHtml}
+        </div>
+        <button class="btn-primary" style="background: var(--accent);" onclick="addRecipeToCart('${r.id}')">
+          🛒 一键把所需食材全加入购物车
+        </button>
+      `;
+      openModal('recipeModal');
+    }
+
+    function addRecipeToCart(recipeId) {
+      const r = RECIPES.find(x => x.id === recipeId);
+      if (!r) return;
+      let added = 0;
+      r.ingredients.forEach(id => {
+        const p = products.find(x => x.id === id);
+        if (p && !p.soldOut) {
+          cart[id] = (cart[id] || 0) + 1;
+          added++;
+        }
+      });
+      closeModal('recipeModal');
+      renderProducts();
+      updateCartBar();
+      showToast(`已将 ${added} 种食材加入菜篮子！`);
+    }
+
+    function renderCategories() {
+      const row = document.getElementById('catRow');
+      row.innerHTML = CATEGORIES.map(cat => `
+        <button class="cat-pill ${cat === currentCat ? 'active' : ''}" onclick="selectCat('${cat}')">${cat}</button>
+      `).join('');
+    }
+
+    function selectCat(cat) {
+      currentCat = cat;
+      renderCategories();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const kw = (document.getElementById('searchInput').value || '').trim();
+      const filtered = products.filter(p => {
+        const matchCat = currentCat === '全部' || p.cat === currentCat;
+        const matchKw = !kw || p.name.includes(kw) || p.desc.includes(kw);
+        return matchCat && matchKw;
+      });
+
+      document.getElementById('productCountText').textContent = `共 ${filtered.length} 种`;
+
+      const grid = document.getElementById('productGrid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:32px 0; color:#6b7280; font-size:14px;">没找到“${kw}”，试试换个词或看看别的菜</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const qty = cart[p.id] || 0;
+        return `
+          <div class="product-card ${p.soldOut ? 'sold-out' : ''}">
+            <div class="product-thumb" style="background:${p.bg};">
+              ${p.tag ? `<span class="product-tag">${p.tag}</span>` : ''}
+              <span>${p.emoji}</span>
+              ${p.soldOut ? '<div class="sold-out-mask">今日已售罄</div>' : ''}
+            </div>
+            <div class="product-body">
+              <div class="product-name">${p.name}</div>
+              <div class="product-desc">${p.desc}</div>
+              <div class="product-foot">
+                <div class="price-wrap">
+                  ¥${Number(p.price).toFixed(1)}<span class="price-unit">/${p.unit}</span>
+                </div>
+                <div class="qty-ctrl">
+                  ${qty > 0 ? `<button class="qty-btn minus" onclick="changeQty('${p.id}', -1)">−</button><span class="qty-num">${qty}</span>` : ''}
+                  <button class="qty-btn plus" ${p.soldOut ? 'disabled' : ''} onclick="changeQty('${p.id}', 1)">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function changeQty(id, delta) {
+      const p = products.find(x => x.id === id);
+      if (!p || p.soldOut) return;
+      const next = (cart[id] || 0) + delta;
+      if (next <= 0) delete cart[id];
+      else cart[id] = next;
+      renderProducts();
+      updateCartBar();
+      if (document.getElementById('cartModal').classList.contains('open')) {
+        renderCartModalBody();
+      }
+    }
+
+    function getCartSummary() {
+      let count = 0;
+      let subtotal = 0;
+      const items = [];
+      Object.keys(cart).forEach(id => {
+        const p = products.find(x => x.id === id);
+        const qty = cart[id];
+        if (p && qty > 0 && !p.soldOut) {
+          count += qty;
+          subtotal += p.price * qty;
+          items.push({ id: p.id, name: p.name, price: p.price, unit: p.unit, qty, emoji: p.emoji });
+        }
+      });
+      const deliveryFee = count === 0 ? 0 : (subtotal >= FREE_DELIVERY_THRESHOLD ? 0 : DELIVERY_FEE);
+      return { count, subtotal, deliveryFee, total: subtotal + deliveryFee, items };
+    }
+
+    function updateCartBar() {
+      const { count, subtotal } = getCartSummary();
+      const countEl = document.getElementById('cartCount');
+      const totalEl = document.getElementById('cartTotal');
+      const tipEl = document.getElementById('cartTip');
+      const btn = document.getElementById('goCheckoutBtn');
+
+      countEl.textContent = count;
+      countEl.classList.toggle('hidden', count === 0);
+      totalEl.textContent = `¥${subtotal.toFixed(2)}`;
+      btn.disabled = count === 0;
+
+      if (count === 0) {
+        tipEl.textContent = `满 ${FREE_DELIVERY_THRESHOLD} 元免费送到家`;
+      } else if (subtotal < FREE_DELIVERY_THRESHOLD) {
+        const diff = (FREE_DELIVERY_THRESHOLD - subtotal).toFixed(1);
+        tipEl.textContent = `再凑 ¥${diff} 免 ${DELIVERY_FEE} 元配送费`;
+      } else {
+        tipEl.textContent = '🎉 已满 20 元，免配送费！';
+      }
+    }
+
+    function openCartSheet() {
+      const { count } = getCartSummary();
+      if (count === 0) {
+        showToast('菜篮子还是空的，先选几样菜吧');
+        return;
+      }
+      renderCartModalBody();
+      openModal('cartModal');
+    }
+
+    function renderCartModalBody() {
+      const { items, subtotal, deliveryFee, total } = getCartSummary();
+      if (items.length === 0) {
+        closeModal('cartModal');
+        return;
+      }
+      document.getElementById('cartModalBody').innerHTML = `
+        ${items.map(it => `
+          <div class="cart-item-row">
+            <div>
+              <div style="font-weight:700; font-size:14.5px;">${it.emoji} ${it.name}</div>
+              <div style="font-size:12px; color:#6b7280;">¥${it.price.toFixed(1)}/${it.unit}</div>
+            </div>
+            <div class="qty-ctrl">
+              <button class="qty-btn minus" onclick="changeQty('${it.id}', -1)">−</button>
+              <span class="qty-num">${it.qty}</span>
+              <button class="qty-btn plus" onclick="changeQty('${it.id}', 1)">+</button>
+            </div>
+          </div>
+        `).join('')}
+        <div class="summary-box" style="margin-top:12px;">
+          <div class="summary-line"><span>菜品小计</span><span>¥${subtotal.toFixed(2)}</span></div>
+          <div class="summary-line"><span>配送费</span><span>${deliveryFee === 0 ? '免配送费' : '¥' + deliveryFee.toFixed(2)}</span></div>
+          <div class="summary-line total"><span>合计</span><span>¥${total.toFixed(2)}</span></div>
+        </div>
+        <button class="btn-primary" onclick="closeModal('cartModal'); openCheckoutSheet();">去填地址结账</button>
+      `;
+    }
+
+    function clearCart() {
+      cart = {};
+      renderProducts();
+      updateCartBar();
+      closeModal('cartModal');
+      showToast('已清空菜篮子');
+    }
+
+    function openCheckoutSheet() {
+      const { items, subtotal, deliveryFee, total } = getCartSummary();
+      if (items.length === 0) return;
+
+      document.getElementById('checkoutSummary').innerHTML = `
+        <div style="font-weight:700; margin-bottom:6px;">已选 ${items.length} 种菜：</div>
+        ${items.map(it => `
+          <div class="summary-line">
+            <span>${it.name} × ${it.qty}${it.unit}</span>
+            <span>¥${(it.price * it.qty).toFixed(2)}</span>
+          </div>
+        `).join('')}
+        <div class="summary-line"><span>配送费</span><span>${deliveryFee === 0 ? '免配送费' : '¥' + deliveryFee.toFixed(2)}</span></div>
+        <div class="summary-line total"><span>应付总价</span><span>¥${total.toFixed(2)}</span></div>
+      `;
+
+      // Restore saved customer info for convenience
+      const saved = JSON.parse(safeStorage.get('veggie_demo_customer') || 'null');
+      if (saved) {
+        if (!document.getElementById('inputName').value) document.getElementById('inputName').value = saved.name || '';
+        if (!document.getElementById('inputPhone').value) document.getElementById('inputPhone').value = saved.phone || '';
+        if (!document.getElementById('inputAddress').value) document.getElementById('inputAddress').value = saved.address || '';
+      }
+
+      openModal('checkoutModal');
+    }
+
+    function appendNote(text) {
+      const el = document.getElementById('inputNote');
+      el.value = el.value ? `${el.value}，${text}` : text;
+    }
+
+    function submitOrder() {
+      const name = document.getElementById('inputName').value.trim();
+      const phone = document.getElementById('inputPhone').value.trim();
+      const address = document.getElementById('inputAddress').value.trim();
+      const deliveryTime = document.getElementById('inputTime').value;
+      const note = document.getElementById('inputNote').value.trim();
+
+      if (!name) return showToast('请填写收菜人称呼');
+      if (!phone) return showToast('请填写联系电话');
+      if (!address) return showToast('请填写收菜地址');
+
+      const { items, subtotal, deliveryFee, total } = getCartSummary();
+      if (items.length === 0) return;
+
+      safeStorage.set('veggie_demo_customer', JSON.stringify({ name, phone, address }));
+
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      const orderId = 'CS' + String(now.getTime()).slice(-8);
+
+      const newOrder = {
+        id: orderId,
+        time: `今天 ${hh}:${mm}`,
+        name,
+        phone,
+        address,
+        deliveryTime,
+        note: note || '无特殊备注',
+        items,
+        subtotal,
+        deliveryFee,
+        total,
+        status: 'pending'
+      };
+
+      orders.unshift(newOrder);
+      latestOrder = newOrder;
+      saveState();
+
+      cart = {};
+      renderProducts();
+      updateCartBar();
+      updatePendingBadge();
+      closeModal('checkoutModal');
+
+      document.getElementById('payOrderId').textContent = orderId;
+      document.getElementById('payAmount').textContent = `¥${total.toFixed(2)}`;
+      openModal('payModal');
+    }
+
+    function copyLatestOrder() {
+      if (!latestOrder) return;
+      const lines = [
+        `【买菜订单】${latestOrder.id}`,
+        `顾客：${latestOrder.name}（${latestOrder.phone}）`,
+        `地址：${latestOrder.address}`,
+        `送达：${latestOrder.deliveryTime}`,
+        `菜品：` + latestOrder.items.map(i => `${i.name}×${i.qty}`).join('、'),
+        `总计：¥${latestOrder.total.toFixed(2)}`,
+        `备注：${latestOrder.note}`
+      ].join('\n');
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lines).then(() => showToast('已复制订单，可粘贴发给老板微信'));
+      } else {
+        showToast('订单文本已准备好');
+      }
+    }
+
+    function finishPaymentFlow() {
+      closeModal('payModal');
+      switchRole('admin');
+      switchAdminTab('orders');
+      showToast('老板后台已实时收到刚才的订单！');
+    }
+
+    function updatePendingBadge() {
+      const pendingCount = orders.filter(o => o.status === 'pending').length;
+      const badge = document.getElementById('pendingBadge');
+      badge.textContent = pendingCount;
+      badge.classList.toggle('hidden', pendingCount === 0);
+    }
+
+    function renderAdmin() {
+      updatePendingBadge();
+      document.getElementById('statOrders').textContent = orders.length;
+      const rev = orders.reduce((sum, o) => sum + o.total, 0);
+      document.getElementById('statRevenue').textContent = `¥${rev.toFixed(1)}`;
+      document.getElementById('statOnSale').textContent = products.filter(p => !p.soldOut).length;
+
+      // Render Orders
+      const statusMap = {
+        pending: { text: '待确认收款', cls: 'status-pending' },
+        delivering: { text: '配送中', cls: 'status-delivering' },
+        done: { text: '已送达', cls: 'status-done' }
+      };
+
+      document.getElementById('adminOrdersPane').innerHTML = orders.length === 0
+        ? '<div style="text-align:center; padding:40px; color:#6b7280;">今天还没有订单</div>'
+        : orders.map(o => {
+            const st = statusMap[o.status] || statusMap.pending;
+            return `
+              <div class="order-card ${o.status === 'pending' ? 'is-new' : ''}">
+                <div class="order-top">
+                  <span class="order-id">${o.id} · ${o.time}</span>
+                  <span class="status-pill ${st.cls}">${st.text}</span>
+                </div>
+                <div class="order-info">
+                  <div><strong>👤 ${o.name}</strong> · <a href="tel:${o.phone}" style="color:#15803d; text-decoration:none; font-weight:700;">📞 ${o.phone}</a></div>
+                  <div style="margin-top:4px;">📍 ${o.address}</div>
+                  <div style="margin-top:4px; color:#6b7280; font-size:12.5px;">⏰ ${o.deliveryTime} ｜ 备注：${o.note}</div>
+                </div>
+                <div class="order-items">
+                  ${o.items.map(i => `<div>• ${i.name} × ${i.qty}${i.unit} <span style="float:right;">¥${(i.price * i.qty).toFixed(1)}</span></div>`).join('')}
+                </div>
+                <div class="order-actions">
+                  <div style="font-size:16px; font-weight:800; color:#dc2626;">实收 ¥${o.total.toFixed(2)}</div>
+                  <div style="display:flex; gap:6px;">
+                    ${o.status === 'pending' ? `<button class="mini-btn orange" onclick="setOrderStatus('${o.id}', 'delivering')">确认收款·去配送</button>` : ''}
+                    ${o.status === 'delivering' ? `<button class="mini-btn green" onclick="setOrderStatus('${o.id}', 'done')">标记已送达</button>` : ''}
+                    ${o.status === 'done' ? `<span style="font-size:12.5px; color:#15803d; font-weight:700;">✓ 订单完成</span>` : ''}
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+      // Render Product Manager
+      document.getElementById('manageList').innerHTML = products.map(p => `
+        <div class="manage-item">
+          <div class="manage-left">
+            <div class="manage-emoji" style="background:${p.bg};">${p.emoji}</div>
+            <div>
+              <div style="font-weight:700; font-size:14.5px; ${p.soldOut ? 'text-decoration:line-through; color:#9ca3af;' : ''}">${p.name}</div>
+              <div style="font-size:13px; color:#dc2626; font-weight:700;">¥${Number(p.price).toFixed(1)} <span style="color:#6b7280; font-weight:400;">/${p.unit}</span></div>
+            </div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="mini-btn gray" onclick="editPrice('${p.id}')">改价</button>
+            <button class="mini-btn ${p.soldOut ? 'green' : 'red'}" onclick="toggleSoldOut('${p.id}')">
+              ${p.soldOut ? '恢复有货' : '标售罄'}
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function setOrderStatus(orderId, status) {
+      const o = orders.find(x => x.id === orderId);
+      if (!o) return;
+      o.status = status;
+      saveState();
+      renderAdmin();
+      showToast(status === 'delivering' ? '已标记为配送中' : '订单已完成！');
+    }
+
+    function editPrice(productId) {
+      const p = products.find(x => x.id === productId);
+      if (!p) return;
+      const val = prompt(`修改【${p.name}】的价格（元/${p.unit}）：`, p.price);
+      if (val === null) return;
+      const num = parseFloat(val);
+      if (isNaN(num) || num <= 0) {
+        showToast('请输入正确的价格数字');
+        return;
+      }
+      p.price = num;
+      saveState();
+      renderAdmin();
+      renderProducts();
+      showToast(`${p.name} 已改价为 ¥${num.toFixed(1)}`);
+    }
+
+    function toggleSoldOut(productId) {
+      const p = products.find(x => x.id === productId);
+      if (!p) return;
+      p.soldOut = !p.soldOut;
+      if (p.soldOut) delete cart[productId];
+      saveState();
+      renderAdmin();
+      renderProducts();
+      updateCartBar();
+      showToast(p.soldOut ? `${p.name} 已标为今日售罄` : `${p.name} 已恢复在售`);
+    }
+
+    function openAddProductSheet() {
+      document.getElementById('newProdName').value = '';
+      document.getElementById('newProdPrice').value = '';
+      openModal('addProductModal');
+    }
+
+    function addNewProduct() {
+      const name = document.getElementById('newProdName').value.trim();
+      const price = parseFloat(document.getElementById('newProdPrice').value);
+      const unit = document.getElementById('newProdUnit').value.trim() || '份';
+      const cat = document.getElementById('newProdCat').value;
+
+      if (!name) return showToast('请输入菜名');
+      if (isNaN(price) || price <= 0) return showToast('请输入正确价格');
+
+      products.unshift({
+        id: 'custom_' + Date.now(),
+        name,
+        cat,
+        price,
+        unit,
+        desc: '今日新上架 · 鲜挑直配',
+        emoji: '🥬',
+        bg: '#dcfce7',
+        tag: '上新',
+        soldOut: false
+      });
+      saveState();
+      closeModal('addProductModal');
+      renderAdmin();
+      renderProducts();
+      showToast(`【${name}】已上架，顾客页立刻可见！`);
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function closeModalOnBackdrop(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    // Init
+    renderRecipes();
+    renderCategories();
+    renderProducts();
+    updateCartBar();
+    updatePendingBadge();
+  </script>
+</body>
+</html>
